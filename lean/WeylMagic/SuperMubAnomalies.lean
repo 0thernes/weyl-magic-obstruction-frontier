@@ -108,25 +108,27 @@ def psi42Z8 : Nat → Zeta8
 
 /-- Counts `(nId, nZero, nFlat, nOther)` of squared norms across all 64 operators of `W(4) ⊗ W(2)`. -/
 def w42Z8SpectrumCounts (v : Nat → Zeta8) (idVal flatVal : Int) : Nat × Nat × Nat × Nat :=
-  let rec loopA (a : Nat) (acc : Nat × Nat × Nat × Nat) : Nat × Nat × Nat × Nat :=
-    match a with
-    | 0 => acc
-    | a' + 1 =>
-      let rec loopB (b : Nat) (accB : Nat × Nat × Nat × Nat) : Nat × Nat × Nat × Nat :=
-        match b with
-        | 0 => accB
-        | b' + 1 =>
-          let (r0, r1) := Zeta8.normSqPair (w42ExpectZ8 v a' b')
-          let (cI, cZ, cF, cO) := accB
-          let next :=
-            if r1 != 0 then (cI, cZ, cF, cO + 1)
-            else if r0 == idVal then (cI + 1, cZ, cF, cO)
-            else if r0 == 0 then (cI, cZ + 1, cF, cO)
-            else if r0 == flatVal then (cI, cZ, cF + 1, cO)
-            else (cI, cZ, cF, cO + 1)
-          loopB b' next
-      loopA a' (loopB 8 acc)
-  loopA 8 (0, 0, 0, 0)
+  Nat.rec (motive := fun _ => Nat × Nat × Nat × Nat → Nat × Nat × Nat × Nat)
+    (fun acc => acc)
+    (fun a' ihA acc =>
+      let accA : Nat × Nat × Nat × Nat :=
+        Nat.rec (motive := fun _ => Nat × Nat × Nat × Nat → Nat × Nat × Nat × Nat)
+          (fun accB => accB)
+          (fun b' ihB accB =>
+            let p := Zeta8.normSqPair (w42ExpectZ8 v a' b')
+            let r0 := p.1
+            let r1 := p.2
+            let cI := accB.1; let cZ := accB.2.1; let cF := accB.2.2.1; let cO := accB.2.2.2
+            let next :=
+              if r1 != 0 then (cI, cZ, cF, cO + 1)
+              else if r0 == idVal then (cI + 1, cZ, cF, cO)
+              else if r0 == 0 then (cI, cZ + 1, cF, cO)
+              else if r0 == flatVal then (cI, cZ, cF + 1, cO)
+              else (cI, cZ, cF, cO + 1)
+            ihB next)
+          8 acc
+      ihA accA)
+    8 (0, 0, 0, 0)
 
 /-- **T3a:** `psi42Z8 ∈ ℤ[ζ₈]⁸` has exact squared norm `(8, 0)` and exact `W(4) ⊗ W(2)`
     WH-MUB spectrum: `1` entry of `64`, `7` entries of `0`, `56` entries of `8`, `0` others
@@ -162,8 +164,9 @@ def psi44Z8 : Nat → Zeta8
 /-- Counts `(nId, nZero, nFlat, nOther)` across one `a`-row (`b = 0..15`) of `W(4) ⊗ W(4)`. -/
 def w44Z8RowCounts (v : Nat → Zeta8) (idVal flatVal : Int) (a : Nat) : Nat × Nat × Nat × Nat :=
   let step (b : Nat) (acc : Nat × Nat × Nat × Nat) : Nat × Nat × Nat × Nat :=
-    let (r0, r1) := Zeta8.normSqPair (w44ExpectZ8 v a b)
-    let (cI, cZ, cF, cO) := acc
+    let p := Zeta8.normSqPair (w44ExpectZ8 v a b)
+    let r0 := p.1; let r1 := p.2
+    let cI := acc.1; let cZ := acc.2.1; let cF := acc.2.2.1; let cO := acc.2.2.2
     if r1 != 0 then (cI, cZ, cF, cO + 1)
     else if r0 == idVal then (cI + 1, cZ, cF, cO)
     else if r0 == 0 then (cI, cZ + 1, cF, cO)
@@ -229,22 +232,21 @@ def v44SuperMub : Nat → GaussInt
 
 /-- Computes `(num4, num6, num8)` simultaneously in one pass over `W(4) ⊗ W(2)` (`64` ops). -/
 def w42MomentsG (v : Nat → GaussInt) : Int × Int × Int :=
-  let rec loopA (a : Nat) (acc : Int × Int × Int) : Int × Int × Int :=
-    match a with
-    | 0 => acc
-    | a' + 1 =>
-      let rec loopB (b : Nat) (accB : Int × Int × Int) : Int × Int × Int :=
-        match b with
-        | 0 => accB
-        | b' + 1 =>
-          let m := w42ExpectSqG v a' b'
-          let m2 := m * m
-          let m3 := m2 * m
-          let m4 := m2 * m2
-          let (s4, s6, s8) := accB
-          loopB b' (s4 + m2, s6 + m3, s8 + m4)
-      loopA a' (loopB 8 acc)
-  loopA 8 (0, 0, 0)
+  Nat.rec (motive := fun _ => Int × Int × Int → Int × Int × Int)
+    (fun acc => acc)
+    (fun a' ihA acc =>
+      let accA : Int × Int × Int :=
+        Nat.rec (motive := fun _ => Int × Int × Int → Int × Int × Int)
+          (fun accB => accB)
+          (fun b' ihB accB =>
+            let m := w42ExpectSqG v a' b'
+            let m2 := m * m
+            let m3 := m2 * m
+            let m4 := m2 * m2
+            ihB (accB.1 + m2, accB.2.1 + m3, accB.2.2 + m4))
+          8 acc
+      ihA accA)
+    8 (0, 0, 0)
 
 /-- Computes `(num4, num6, num8)` over one `a`-row (`b = 0..15`) of `W(4) ⊗ W(4)`. -/
 def w44RowMomentsG (v : Nat → GaussInt) (a : Nat) : Int × Int × Int :=

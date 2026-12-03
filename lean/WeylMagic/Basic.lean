@@ -54,36 +54,38 @@ def pauliCommSign (n a1 b1 a2 b2 : Nat) : Int :=
 /-! ### Exact Finite Sums Over `0, ..., N-1` -/
 
 /-- Exact integer sum `∑_{k=0}^{N-1} f k`. -/
-def sumRange : Nat → (Nat → Int) → Int
-  | 0, _ => 0
-  | k + 1, f => sumRange k f + f k
+def sumRange (N : Nat) (f : Nat → Int) : Int :=
+  Nat.rec (motive := fun _ => Int) 0 (fun k ih => ih + f k) N
 
 theorem sumRange_add (N : Nat) (f g : Nat → Int) :
     sumRange N (fun k => f k + g k) = sumRange N f + sumRange N g := by
   induction N with
   | zero => rfl
   | succ k ih =>
-    simp only [sumRange, ih]
-    omega
+    change sumRange k (fun k => f k + g k) + (f k + g k) = (sumRange k f + f k) + (sumRange k g + g k)
+    rw [ih]; omega
 
 theorem sumRange_mul_left (N : Nat) (c : Int) (f : Nat → Int) :
     sumRange N (fun k => c * f k) = c * sumRange N f := by
   induction N with
-  | zero => simp [sumRange]
+  | zero => change (0 : Int) = c * 0; simp
   | succ k ih =>
-    simp only [sumRange, ih, Int.mul_add]
+    change sumRange k (fun k => c * f k) + c * f k = c * (sumRange k f + f k)
+    rw [ih, Int.mul_add]
 
 theorem sumRange_zero (N : Nat) : sumRange N (fun _ => 0) = 0 := by
   induction N with
   | zero => rfl
-  | succ k ih => simp [sumRange, ih]
+  | succ k ih =>
+    change sumRange k (fun _ => 0) + 0 = 0
+    rw [ih]; rfl
 
 theorem sumRange_congr (N : Nat) (f g : Nat → Int)
     (h : ∀ k, k < N → f k = g k) : sumRange N f = sumRange N g := by
   induction N with
   | zero => rfl
   | succ k ih =>
-    simp only [sumRange]
+    change sumRange k f + f k = sumRange k g + g k
     rw [ih (fun j hj => h j (Nat.lt_succ_of_lt hj)), h k (Nat.lt_succ_self k)]
 
 theorem sumRange_nonneg (N : Nat) (f : Nat → Int)
@@ -91,16 +93,17 @@ theorem sumRange_nonneg (N : Nat) (f : Nat → Int)
   induction N with
   | zero => exact Int.le_refl 0
   | succ k ih =>
-    simp only [sumRange]
+    change 0 ≤ sumRange k f + f k
     have h1 := ih (fun j hj => h j (Nat.lt_succ_of_lt hj))
     have h2 := h k (Nat.lt_succ_self k)
     omega
 
 theorem sumRange_const (N : Nat) (c : Int) : sumRange N (fun _ => c) = (N : Int) * c := by
   induction N with
-  | zero => simp [sumRange]
+  | zero => change (0 : Int) = (0 : Int) * c; simp
   | succ k ih =>
-    simp only [sumRange, ih]
+    change sumRange k (fun _ => c) + c = ((k + 1 : Nat) : Int) * c
+    rw [ih]
     have hnat : ((k + 1 : Nat) : Int) = (k : Int) + 1 := by omega
     rw [hnat, Int.add_mul, Int.one_mul]
 

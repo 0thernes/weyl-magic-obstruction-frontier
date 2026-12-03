@@ -186,11 +186,11 @@ def n1MubSign (a b : Nat) : Int :=
   if a == 0 && b == 1 then 0 else 1
 
 /-- Exact 2-qubit WH-MUB fiducial vector `v = (1, 1, 1, i) ∈ ℤ[i]⁴` (unnormalized, `‖v‖² = 4`). -/
-def n2MubVec : Nat → GaussInt
-  | 0 => ⟨1, 0⟩
-  | 1 => ⟨1, 0⟩
-  | 2 => ⟨1, 0⟩
-  | _ => ⟨0, 1⟩
+def n2MubVec (x : Nat) : GaussInt :=
+  if x = 0 then ⟨1, 0⟩
+  else if x = 1 then ⟨1, 0⟩
+  else if x = 2 then ⟨1, 0⟩
+  else ⟨0, 1⟩
 
 /-- Unnormalized 2-qubit Pauli expectation squared `|⟨v|X^a Z^b|v⟩|²` for `v : Nat → GaussInt`. -/
 def n2PauliExpectSq (v : Nat → GaussInt) (a b : Nat) : Int :=
