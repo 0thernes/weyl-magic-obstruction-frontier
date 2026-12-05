@@ -44,6 +44,10 @@ theorem prove_t2e : WeylMagic.Spec.stmt_t2e :=
   fun qMask lin c0 hq hbent h hall =>
     WeylMagic.n4_z4_bent_hyperplane_rupture qMask lin c0 hq hbent h hall
 
+theorem prove_t2f : WeylMagic.Spec.stmt_t2f :=
+  fun f h hbent hall =>
+    WeylMagic.n4_z4_bent_hyperplane_rupture_arbitrary_bent f h hbent hall
+
 theorem prove_t3a : WeylMagic.Spec.stmt_t3a :=
   WeylMagic.w42_z8_mub_fiducial_exact
 

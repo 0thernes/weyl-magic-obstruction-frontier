@@ -66,7 +66,7 @@ tectonic -X compile /tmp/arxiv_verify/main.tex --outdir /tmp/arxiv_verify/out --
 
 ## 3. Expected Pass Criteria
 
-- `VerifyAxioms.lean` prints **38 declarations**, all strictly within `[propext, Classical.choice, Quot.sound]`, matching `results/lean_axioms.txt` byte-for-byte (modulo line endings).
+- `VerifyAxioms.lean` prints **39 declarations** (12 Palomar Comparator targets + 12 supporting `WeylMagic.Solution` theorems + arbitrary-bent bridge + 6 non-vacuity + 8 adversarial), all strictly within `[propext, Classical.choice, Quot.sound]`, matching `results/lean_axioms.txt` byte-for-byte (modulo line endings).
 - `lake check --paranoid` and `lake comparator --config comparator.json --paranoid` exit `0` across all 6 independent kernels.
 - Rust (`4/4` tests), Zig (`1/1` test), C11+ASM (`896` bent, `v42`, `v44`, `n=5` rupture, `char-3 n=1..4`, QRNG assertions), 100k differential fuzz, QGTL (`max_rel_err < 1e-7`), Moonlab WASM (`max_err < 1e-13`, QRNG assertions), Python (`pytest -v tests/test_all.py`: 16 tests including 3 Hypothesis property suites + Draft 2020-12 `repo.yaml` schema check), and true source mutation testing (`9/9` mutants killed) all exit `0`.
 - Clean-room arXiv compilation produces a zero-warning PDF with **0** TeX warnings and **0** overfull/underfull hboxes/vboxes.

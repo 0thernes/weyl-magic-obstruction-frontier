@@ -7,7 +7,7 @@ The repository is structured as a **multi-layer epistemic verification pyramid**
 
 ```mermaid
 flowchart TD
-    L["Lean 4.35.0 Zero-Mathlib Core (6 Kernels)"] --> PA["Palomar Challenge/Solution + VerifyAxioms (38 decls)"]
+    L["Lean 4.35.0 Zero-Mathlib Core (6 Kernels)"] --> PA["Palomar Challenge/Solution (12 targets) + VerifyAxioms (39 decls)"]
     R["Rust safe i128 Engine"] --> X["Cross-Language Exact Consensus"]
     Z["Zig Comptime i128 Engine"] --> X
     C["ISO C11 + Dual-ABI x86-64 NASM + CBMC + Fuzz"] --> X
@@ -25,7 +25,7 @@ flowchart TD
 
 | Directory | Responsibility | Trust / Epistemic Tier |
 |---|---|---|
-| `lean/` | Zero-Mathlib Lean 4.35.0 library (`WeylMagic/*.lean`), Palomar `PalomarChallenge.lean` / `PalomarSolution.lean`, `comparator.json`, `VerifyAxioms.lean` (38 audited decls), `formalization.yaml`. | `[LEAN-6K]` |
+| `lean/` | Zero-Mathlib Lean 4.35.0 library (`WeylMagic/*.lean`), Palomar `PalomarChallenge.lean` / `PalomarSolution.lean` (12 self-contained Comparator targets), `comparator.json`, `VerifyAxioms.lean` (39 audited decls), `formalization.yaml`. | `[LEAN-6K]` |
 | `rust/` | `#![forbid(unsafe_code)]` exact `i128` & cyclotomic ($\mathbb{Z}[\zeta_8]$, $\mathbb{Z}[\zeta_9]$) verifier through `D = 81`. | `[EXACT-COMP]` |
 | `zig/` | Zero-dependency comptime-specialized FWHT and exact `i128` verifier. | `[EXACT-COMP]` |
 | `asm/` | Baseline x86-64 NASM assembly (`fwht16_i64_asm`, `fwht32_i64_asm`) supporting both Win64 and SysV ELF64 ABIs with zero stack frame and non-executable `.note.GNU-stack`. | `[EXACT-COMP]` |
@@ -52,6 +52,6 @@ flowchart TD
    - `WeylMagic/AdversarialTests.lean` (8 boundary refutations)
    - `Challenge.lean` & `PalomarChallenge.lean` (isolated statement definitions; only file containing `sorry`)
    - `Solution.lean` & `PalomarSolution.lean` (zero-sorry implementations matched by `lake comparator --paranoid`)
-   - `VerifyAxioms.lean` (38 `#print axioms` assertions)
+   - `VerifyAxioms.lean` (39 `#print axioms` assertions: 12 Palomar Comparator targets + 12 supporting `WeylMagic.Solution` theorems + arbitrary-bent bridge + 6 non-vacuity + 8 adversarial)
 
 See [docs/adr/](adr/) for detailed Architecture Decision Records.

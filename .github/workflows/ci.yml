@@ -37,7 +37,7 @@ jobs:
           lake build
           lake build PalomarChallenge
 
-      - name: Audit axioms (38/38 strictly within propext, Classical.choice, Quot.sound)
+      - name: Audit axioms (39/39 strictly within propext, Classical.choice, Quot.sound)
         working-directory: lean
         run: |
           lake env lean VerifyAxioms.lean > ../results/ci_lean_axioms.txt
@@ -46,7 +46,7 @@ jobs:
           a = open("../results/lean_axioms.txt", encoding="utf-8-sig").read().replace("\r\n", "\n").strip()
           b = open("../results/ci_lean_axioms.txt", encoding="utf-8-sig").read().replace("\r\n", "\n").strip()
           assert a == b, f"Axiom drift!\nExpected:\n{a}\nActual:\n{b}"
-          print("Axiom footprint matches committed results/lean_axioms.txt exactly (38 declarations).")
+          print("Axiom footprint matches committed results/lean_axioms.txt exactly (39 declarations).")
           '
           python3 ../scripts/check_readme_axioms.py
 
@@ -56,7 +56,7 @@ jobs:
           lake env leanchecker --fresh PalomarSolution
           lake env leanchecker-paranoid --fresh PalomarSolution
 
-      - name: Replay all 23 Palomar targets across all 6 independent kernels
+      - name: Replay all 12 Palomar targets across all 6 independent kernels
         working-directory: lean
         run: |
           lake check --paranoid
@@ -69,18 +69,18 @@ jobs:
           python3 -c '
           p = "/tmp/neg_lean_test/PalomarSolution.lean"
           s = open(p).read()
-          old = "theorem prove_t1a : WeylMagic.Spec.stmt_t1a := WeylMagic.Solution.prove_t1a"
+          old = "theorem prove_t2a : WeylMagic.Spec.stmt_t2a := WeylMagic.Solution.prove_t2a"
           assert old in s, "target line not found"
-          open(p, "w").write(s.replace(old, "theorem prove_t1a : WeylMagic.Spec.stmt_t1a := sorry", 1))
+          open(p, "w").write(s.replace(old, "theorem prove_t2a : WeylMagic.Spec.stmt_t2a := sorry", 1))
           '
           (cd /tmp/neg_lean_test && lake build PalomarSolution && ! lake comparator --config comparator.json --paranoid)
           cp lean/PalomarSolution.lean /tmp/neg_lean_test/PalomarSolution.lean
           python3 -c '
           p = "/tmp/neg_lean_test/PalomarSolution.lean"
           s = open(p).read()
-          old = "theorem prove_t1a : WeylMagic.Spec.stmt_t1a := WeylMagic.Solution.prove_t1a"
+          old = "theorem prove_t2a : WeylMagic.Spec.stmt_t2a := WeylMagic.Solution.prove_t2a"
           assert old in s, "target line not found"
-          rep = "axiom bogus_ci_axiom : WeylMagic.Spec.stmt_t1a\ntheorem prove_t1a : WeylMagic.Spec.stmt_t1a := bogus_ci_axiom"
+          rep = "axiom bogus_ci_axiom : WeylMagic.Spec.stmt_t2a\ntheorem prove_t2a : WeylMagic.Spec.stmt_t2a := bogus_ci_axiom"
           open(p, "w").write(s.replace(old, rep, 1))
           '
           (cd /tmp/neg_lean_test && lake build PalomarSolution && ! lake comparator --config comparator.json --paranoid)

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Weyl–Heisenberg Magic Obstruction Frontier (`0TH-2026-022`)
 
-Machine-checked zero-Mathlib Lean 4.35.0 six-kernel formalization (22 theorem groups `T1a`–`T5d`, 23 Palomar targets, 38 audited declarations including an arbitrary-bent $n=4$ kernel bridge and nontrivial $n=2$ Pauli idempotence witness) and eight-engine executed polyglot verifier (+ source-level Eshkol AD companion specification) proving the 2-Adic Odd-Qubit Magic Obstruction, $n=4$ Quaternary Bent-Hyperplane Rupture, Super-MUB Torsion Anomalies and $\alpha$-Dependence, Two-Stabilizer $n=5$ SOS Rupture, Universal $k$-Uniform/AME Magic Ceilings, and Divided-Power Characteristic-3 Alltop Constructions across product Weyl–Heisenberg groups.
+Machine-checked zero-Mathlib Lean 4.35.0 six-kernel formalization (**12 self-contained Palomar Comparator targets** `T2a`–`T2f`, `T3a`–`T3d`, `T5b`–`T5c`, plus 12 supporting arithmetic/algebraic library theorems in `WeylMagic.Solution`, 6 non-vacuity witnesses, and 8 adversarial boundary refutations — **39 audited declarations total**) and eight-engine executed polyglot verifier (+ source-level Eshkol AD companion specification) proving the 2-Adic Odd-Qubit Magic Obstruction, $n=4$ Quaternary Bent-Hyperplane Rupture, Super-MUB Torsion Anomalies and $\alpha$-Dependence, Two-Stabilizer $n=5$ SOS Rupture, Universal $k$-Uniform/AME Magic Ceilings, and Divided-Power Characteristic-3 Alltop Constructions across product Weyl–Heisenberg groups.
 
 [![CI](https://github.com/0thernes/weyl-magic-obstruction-frontier/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/weyl-magic-obstruction-frontier/actions/workflows/ci.yml)
 [![Pages](https://github.com/0thernes/weyl-magic-obstruction-frontier/actions/workflows/pages.yml/badge.svg)](https://github.com/0thernes/weyl-magic-obstruction-frontier/actions/workflows/pages.yml)
@@ -23,15 +23,18 @@ Machine-checked zero-Mathlib Lean 4.35.0 six-kernel formalization (22 theorem gr
 
 ---
 
-## Five-Pillar Results Summary
+## Five-Pillar Results Summary (Palomar Comparator Scope vs. Supporting Library Lemmas)
 
-| Pillar | Core Mathematical Result | Lean 4.35.0 Targets | Epistemic Tag |
+> **Palomar Comparator Scope (`lean/comparator.json` — 12 Self-Contained Targets):**
+> Palomar Comparator verifies strictly the **12 self-contained bent-function and exact Weyl–Heisenberg certificate targets** that require no external physical-state derivation inside Comparator: **`WeylMagic.Palomar.prove_t2a`–`prove_t2f`** (Pillar 2 bent-function & symplectic obstruction chain, closed directly from arbitrary `IsBent 2 f` via `prove_t2f`) and **`WeylMagic.Palomar.prove_t3a`–`prove_t3d`, `prove_t5b`, `prove_t5c`** (Pillars 3 & 5 exact cyclotomic WH-MUB and Super-MUB certificates). Supporting arithmetic/algebraic lemmas whose physical-state derivations reside in the accompanying paper (`T1a`–`T1d`, `T3e`, `T4a`–`T4d`, `T5a`, `T5d`, and `prove_all_weyl_magic_theorems`) remain proved in `WeylMagic.Solution` **outside** Comparator scope and are audited alongside the 12 Comparator targets in `VerifyAxioms.lean` (39 declarations total).
+
+| Pillar | Core Mathematical Result | Lean 4.35.0 Targets | Scope / Epistemic Tag |
 |---|---|---|---|
-| **1. 2-Adic Odd-Qubit Obstruction** | For all odd $n \ge 3$, $v_2(2^n(2^n-2)^2) = n+2$ is odd (`T1a`), `IsScaledPauliMUBSpectrum n s` forces $2^n(2^n-2)^2 = K^2$ (`T1b`), and therefore $\neg \mathrm{IsScaledPauliMUBSpectrum}\; n\; s$ for all odd $n \ge 3$ and every integer function $s$ (`T1c`). Sharp at $n=1$ ($2^1-2=0$) and $n=2$ (`(1,1,1,i)`, $\Phi_4 = 7/4$, `T1d`; nontrivial $K=4$ witness in `nonvacuity_pillar1_n2_mub_spectrum`). Concluding nonexistence of physical odd-qubit WH-MUB states relies on the separate paper derivation showing every physical WH-MUB state yields a function satisfying `IsScaledPauliMUBSpectrum`. | `prove_t1a`–`prove_t1d` | `[LEAN-6K]` + paper bridge |
-| **2. Quaternary Bent-Hyperplane Rupture ($n=4$)** | Symplectic rigidity ($H^\perp \subseteq H$, `T2a`), Fermat axis locking ($R^2+I^2=4^m \implies u_x \in \mathbb{Z}_4$, `T2b`), universal Rothaus degree bound ($\deg_{\mathrm{ANF}} \le m$ for all $m \ge 2$, `T2c`), exhaustive $\mathbb{F}_2^4$ quadratic bent classification (28 forms / 896 bent functions, `T2d`), and universal 3-hyperplane zero-sum parity obstruction ruling out $n=4$ equimodular WH-MUB states (`T2e` + kernel-closed arbitrary-bent bridge `n4_z4_bent_hyperplane_rupture_arbitrary_bent`). | `prove_t2a`–`prove_t2e` + bridge | `[LEAN-6K]` |
-| **3. Super-MUB Torsion Anomalies & $\alpha$-Dependence** | Exact $\mathbb{Z}[\zeta_8]$ WH-MUB fiducials in $W(4)\otimes W(2)$ (`T3a`, `norm2=8`) and $W(4)\otimes W(4)$ (`T3b`, `norm2=320`) alongside exact $\mathbb{Z}[i]$ Super-MUB witnesses `v42` (`T3c`) and `v44` (`T3d`) beating WH-MUB at $\alpha=2,3$ yet crossing above WH-MUB at $\alpha=4$, plus strict order-16 hierarchy (`T3e`). Direct $\alpha=4$ L-BFGS re-optimization still beats WH-MUB (`1.012971 < 1.013672` and `1.003658 < 1.003662`), proving continuous $\alpha$-dependence of maximizers. | `prove_t3a`–`prove_t3e` (`[LEAN-6K]`); C++20 L-BFGS (`[NUMERICAL-APPROX]`) | `[LEAN-6K]` + `[NUMERICAL-APPROX]` |
-| **4. Two-Stabilizer Tower, $n=5$ SOS Rupture & AME Ceilings** | Exact algebraic Parseval and $n=1,2,3$ identities (`4/3, 7/4, 16/9`) for the stipulated integer polynomials `twoStabParsevalNum` / `twoStabPhi4Num` (`T4a`), exact $n=4$ polynomial identity, convexity on $[0, 2/5]$, and cubic root/value brackets for `n4StationaryCubic` / `n4Phi4Scaled2` (`T4b`), universal $n=5$ SOS lower bound $\ge 3$ on `twoStabPhi4Num 16` paired with the separate $\mathbb{Z}[i]^{32}$ vector calculation `n5RuptureVec` ($\Phi_4 = 693568064/260144641 \approx 2.666086 < 3$, `T4c`), and discrete Cauchy–Schwarz plus arithmetic bounds for $(9,3)$, $(918,31)$, $(3402,63)$ (`T4d`). Linking those polynomials to Pauli moments of physical two-stabilizer states $|\Psi_n(\theta)\rangle$ and counting vanishing low-weight Pauli strata of $k$-uniform/AME states are separate paper derivations outside the compared Lean declarations. | `prove_t4a`–`prove_t4d` | `[LEAN-6K]` + paper bridge |
-| **5. Divided-Power Char-3 Alltop, Char-5 & QGT** | Single-coordinate $\mathbb{F}_3$ carry congruence mod 9 (`x < 3, a < 3`) and cubic/trilinear integer expansion identities (`T5a`; general char-3 divided-power constructions remain in the paper, crediting Damski et al. `arXiv:2603.15550` for Galois-ring $\mathrm{GR}(9,n)$ existence), universal bilinear Gauss-sum flat-modulus theorem in $\mathbb{Z}[\zeta_9]$ (`T5b`), exact radix-3 FFT $\mathbb{Z}[\zeta_9]$ certificates for $W(3)^{\otimes 1,2,3}$ and $\mathbb{Z}[\zeta_5]$ certificates for $W(5)^{\otimes 1,2}$ (`T5c`; $W(3)^{\otimes 4}$, $D=81$ verified in Rust/C11), and the cleared-denominator integer polynomial identity under $Ds^2=q^2, c^2+\sigma^2=q^2$ (`T5d`; identifying it with Fubini–Study differentiation of $|\Psi_n(\theta)\rangle$ is a separate paper derivation). | `prove_t5a`–`prove_t5d` | `[LEAN-6K]` + `[EXACT-COMP]` + paper bridge |
+| **1. 2-Adic Odd-Qubit Obstruction** | For all odd $n \ge 3$, $v_2(2^n(2^n-2)^2) = n+2$ is odd (`T1a`), `IsScaledPauliMUBSpectrum n s` forces $2^n(2^n-2)^2 = K^2$ (`T1b`), and therefore $\neg \mathrm{IsScaledPauliMUBSpectrum}\; n\; s$ for all odd $n \ge 3$ and every integer function $s$ (`T1c`). Sharp at $n=1$ ($2^1-2=0$) and $n=2$ (`(1,1,1,i)`, $\Phi_4 = 7/4$, `T1d`; nontrivial $K=4$ witness in `nonvacuity_pillar1_n2_mub_spectrum`). Concluding nonexistence of physical odd-qubit WH-MUB states relies on the separate paper derivation showing every physical WH-MUB state yields a function satisfying `IsScaledPauliMUBSpectrum`. | `Solution.prove_t1a`–`prove_t1d` | Supporting library (`[LEAN-6K]` + paper bridge; **outside Comparator**) |
+| **2. Quaternary Bent-Hyperplane Rupture ($n=4$)** | Symplectic coisotropy ($H^\perp \subseteq H$, `T2a`), Fermat axis locking ($R^2+I^2=4^m \implies u_x \in \mathbb{Z}_4$, `T2b`), independent proof of Rothaus's (1976) degree bound ($\deg_{\mathrm{ANF}} \le m$ for all $m \ge 2$, `T2c`), exhaustive $\mathbb{F}_2^4$ quadratic bent classification (28 forms / 896 bent functions, `T2d`), quadratic $n=4$ $\mathbb{Z}_4$ bent-hyperplane rupture (`T2e`), and unconditional arbitrary-bent closure directly from `IsBent 2 f` (`T2f`). | `Palomar.prove_t2a`–`prove_t2f` | **Palomar Comparator** (`[LEAN-6K]`) |
+| **3. Super-MUB Torsion Anomalies & $\alpha$-Dependence** | Exact $\mathbb{Z}[\zeta_8]$ WH-MUB fiducials in $W(4)\otimes W(2)$ (`T3a`, `norm2=8`) and $W(4)\otimes W(4)$ (`T3b`, `norm2=320`) alongside exact $\mathbb{Z}[i]$ Super-MUB witnesses `v42` (`T3c`) and `v44` (`T3d`, 0 axioms) beating WH-MUB at $\alpha=2,3$ yet crossing above WH-MUB at $\alpha=4$; order-16 constant chain (`T3e`) outside Comparator. Direct $\alpha=4$ L-BFGS re-optimization still beats WH-MUB (`1.012971 < 1.013672` and `1.003658 < 1.003662`), proving continuous $\alpha$-dependence of maximizers. | `Palomar.prove_t3a`–`prove_t3d` (+ `Solution.prove_t3e`) | **Palomar Comparator** (`T3a`–`T3d`, `[LEAN-6K]`) + `[NUMERICAL-APPROX]` |
+| **4. Two-Stabilizer Tower, $n=5$ SOS Rupture & AME Ceilings** | Exact algebraic Parseval and $n=1,2,3$ identities (`4/3, 7/4, 16/9`) for the stipulated integer polynomials `twoStabParsevalNum` / `twoStabPhi4Num` (`T4a`), exact $n=4$ polynomial identity, convexity on $[0, 2/5]$, and cubic root/value brackets for `n4StationaryCubic` / `n4Phi4Scaled2` (`T4b`), universal $n=5$ SOS lower bound $\ge 3$ on `twoStabPhi4Num 16` paired with the separate $\mathbb{Z}[i]^{32}$ vector calculation `n5RuptureVec` ($\Phi_4 = 693568064/260144641 \approx 2.666086 < 3$, `T4c`), and discrete Cauchy–Schwarz plus arithmetic bounds for $(9,3)$, $(918,31)$, $(3402,63)$ (`T4d`). Linking those polynomials to Pauli moments of physical two-stabilizer states $|\Psi_n(\theta)\rangle$ and counting vanishing low-weight Pauli strata of $k$-uniform/AME states are separate paper derivations. | `Solution.prove_t4a`–`prove_t4d` | Supporting library (`[LEAN-6K]` + paper bridge; **outside Comparator**) |
+| **5. Divided-Power Char-3 Alltop, Char-5 & QGT** | Universal bilinear Gauss-sum flat-modulus theorem in $\mathbb{Z}[\zeta_9]$ (`T5b`) and exact radix-3 FFT $\mathbb{Z}[\zeta_9]$ WH-MUB certificates for $W(3)^{\otimes 1,2,3}$ alongside exact $\mathbb{Z}[\zeta_5]$ cyclotomic WH-MUB certificates (`T5c`) for **Alltop's (1980) classical cubic construction** (`DOI:10.1109/TIT.1980.1056185`: 1-coordinate cubic $x^3 \bmod 5$ over $\mathbb{F}_5$, and 2-coordinate trace $\operatorname{Tr}_{\mathbb{F}_{25}/\mathbb{F}_5}((x_0+x_1 a)^3)=2x_0^3+2x_0x_1^2 \bmod 5$ over $\mathbb{F}_{25}=\mathbb{F}_5[a]/(a^2-2)$ in basis $\{1,a\}$ — distinguishing Alltop's classical origin from specifying and machine-checking these concrete cyclotomic certificates; Damski et al. `arXiv:2603.15550` established $\mathrm{GR}(9,n)$ char-3 MUB existence; $W(3)^{\otimes 4}$, $D=81$ verified in Rust/C11). Single-coordinate $\mathbb{F}_3$ carry congruence / polynomial expansions (`T5a`) and the cleared-denominator algebraic identity underlying $g_{\theta\theta}$ (`T5d`) remain supporting library lemmas outside Comparator. | `Palomar.prove_t5b`, `prove_t5c` (+ `Solution.prove_t5a`, `prove_t5d`) | **Palomar Comparator** (`T5b`–`T5c`, `[LEAN-6K]`) + `[EXACT-COMP]` |
 
 ---
 
@@ -40,29 +43,30 @@ Machine-checked zero-Mathlib Lean 4.35.0 six-kernel formalization (22 theorem gr
 Every theorem in `lean/PalomarSolution.lean` compiles against zero external dependencies (`Lean 4.35.0` core `Init` only), with zero `sorry`, zero `admit`, zero `native_decide`, and zero custom axioms (`lean/PalomarChallenge.lean` is the isolated Palomar statement stub). Output of `cd lean && lake env lean VerifyAxioms.lean` (verbatim from [results/lean_axioms.txt](results/lean_axioms.txt), enforced line-by-line against drift in CI by [scripts/check_readme_axioms.py](scripts/check_readme_axioms.py)):
 
 ```text
-'WeylMagic.Palomar.prove_t1a' depends on axioms: [propext, Classical.choice, Quot.sound]
-'WeylMagic.Palomar.prove_t1b' depends on axioms: [propext]
-'WeylMagic.Palomar.prove_t1c' depends on axioms: [propext, Classical.choice, Quot.sound]
-'WeylMagic.Palomar.prove_t1d' depends on axioms: [propext, Quot.sound]
 'WeylMagic.Palomar.prove_t2a' depends on axioms: [propext, Quot.sound]
 'WeylMagic.Palomar.prove_t2b' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylMagic.Palomar.prove_t2c' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylMagic.Palomar.prove_t2d' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylMagic.Palomar.prove_t2e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylMagic.Palomar.prove_t2f' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylMagic.Palomar.prove_t3a' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylMagic.Palomar.prove_t3b' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylMagic.Palomar.prove_t3c' does not depend on any axioms
 'WeylMagic.Palomar.prove_t3d' does not depend on any axioms
-'WeylMagic.Palomar.prove_t3e' does not depend on any axioms
-'WeylMagic.Palomar.prove_t4a' depends on axioms: [propext, Classical.choice, Quot.sound]
-'WeylMagic.Palomar.prove_t4b' depends on axioms: [propext, Classical.choice, Quot.sound]
-'WeylMagic.Palomar.prove_t4c' depends on axioms: [propext, Classical.choice, Quot.sound]
-'WeylMagic.Palomar.prove_t4d' depends on axioms: [propext, Quot.sound]
-'WeylMagic.Palomar.prove_t5a' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylMagic.Palomar.prove_t5b' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylMagic.Palomar.prove_t5c' depends on axioms: [propext]
-'WeylMagic.Palomar.prove_t5d' depends on axioms: [propext, Classical.choice, Quot.sound]
-'WeylMagic.Palomar.prove_all_weyl_magic_theorems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylMagic.Solution.prove_t1a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylMagic.Solution.prove_t1b' depends on axioms: [propext]
+'WeylMagic.Solution.prove_t1c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylMagic.Solution.prove_t1d' depends on axioms: [propext, Quot.sound]
+'WeylMagic.Solution.prove_t3e' does not depend on any axioms
+'WeylMagic.Solution.prove_t4a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylMagic.Solution.prove_t4b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylMagic.Solution.prove_t4c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylMagic.Solution.prove_t4d' depends on axioms: [propext, Quot.sound]
+'WeylMagic.Solution.prove_t5a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylMagic.Solution.prove_t5d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylMagic.Solution.prove_all_weyl_magic_theorems' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylMagic.n4_z4_bent_hyperplane_rupture_arbitrary_bent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylMagic.nonvacuity_pillar1_odd_obstruction' depends on axioms: [propext, Quot.sound]
 'WeylMagic.nonvacuity_pillar1_n2_mub_spectrum' depends on axioms: [propext, Quot.sound]
@@ -80,7 +84,7 @@ Every theorem in `lean/PalomarSolution.lean` compiles against zero external depe
 'WeylMagic.refute_reducible_char3_poly' depends on axioms: [propext]
 ```
 
-All 23 Palomar targets are replayed in CI via `lake check --paranoid` and `lake comparator --config comparator.json --paranoid` inside a `bubblewrap` sandbox across **six independent kernels**: Lean default kernel, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, and `con-ron`.
+All 12 Palomar Comparator targets are replayed in CI via `lake check --paranoid` and `lake comparator --config comparator.json --paranoid` inside a `bubblewrap` sandbox across **six independent kernels**: Lean default kernel, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, and `con-ron`.
 
 ---
 
@@ -92,7 +96,7 @@ Clone the repository and verify the core formalization and Python oracle in unde
 git clone https://github.com/0thernes/weyl-magic-obstruction-frontier.git
 cd weyl-magic-obstruction-frontier
 
-# 1. Verify the zero-Mathlib Lean 4.35.0 formalization & 38 audited axioms
+# 1. Verify the zero-Mathlib Lean 4.35.0 formalization & 39 audited axioms
 cd lean
 lake build
 lake build PalomarChallenge
@@ -155,7 +159,7 @@ See [examples/quickstart_demo.py](examples/quickstart_demo.py) for a complete ru
 
 | Engine | Path | Role | Scope / Honest Epistemic Label |
 |---|---|---|---|
-| **Lean 4.35.0 (6 kernels)** | [`lean/`](lean/) | Machine-checked formal proofs (23 Palomar targets, arbitrary-bent $n=4$ bridge, 6 non-vacuity, 8 refutations; 38 audited decls) | `[LEAN-6K]` Zero-Mathlib deductive proof |
+| **Lean 4.35.0 (6 kernels)** | [`lean/`](lean/) | Machine-checked formal proofs (12 Palomar Comparator targets, 12 supporting `WeylMagic.Solution` theorems, arbitrary-bent bridge, 6 non-vacuity, 8 refutations; 39 audited decls) | `[LEAN-6K]` Zero-Mathlib deductive proof |
 | **Rust (`#![forbid(unsafe_code)]`)** | [`rust/`](rust/) | Exact `i128` / $\mathbb{Z}[\zeta_8]$ / $\mathbb{Z}[\zeta_9]$ verifier (`n=1..4` char-3) | `[EXACT-COMP]` Independent exact arithmetic |
 | **Zig (comptime)** | [`zig/`](zig/) | Zero-dep comptime FWHT + exact `i128` verifier (`0.14.1+` / `0.17.0` compatible) | `[EXACT-COMP]` Independent exact arithmetic |
 | **ISO C11 + x86-64 NASM** | [`c/`](c/), [`asm/`](asm/) | `-Werror -Wconversion` C11 + dual Win64/ELF64 NASM FWHT-16/32, ASan/UBSan, 100k fuzz, CBMC harness | `[EXACT-COMP]` Independent exact arithmetic |
@@ -171,7 +175,7 @@ See [examples/quickstart_demo.py](examples/quickstart_demo.py) for a complete ru
 
 ## Documentation & Governance
 
-- [docs/statement-fidelity.md](docs/statement-fidelity.md) — Line-by-line mapping of all 38 audited Lean declarations to manuscript claims & explicit paper bridges
+- [docs/statement-fidelity.md](docs/statement-fidelity.md) — Line-by-line mapping of all 39 audited Lean declarations (12 Palomar Comparator targets vs. 12 supporting library theorems) & explicit paper bridges
 - [CLAIMS.md](CLAIMS.md) — Complete falsifiable claim ledger (`T1a`–`T5d`, numerical findings, open questions, and "what would prove us wrong")
 - [LIMITATIONS.md](LIMITATIONS.md) — Epistemic boundaries, scope restrictions, and real-vs-metaphor separations
 - [REPLICATION.md](REPLICATION.md) — Step-by-step clean-room replication protocol and replication log (`B44: partial` until third-party human replication)

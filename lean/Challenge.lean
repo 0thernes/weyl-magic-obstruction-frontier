@@ -12,10 +12,13 @@ public import WeylMagic.Char3AlltopAndQGT
 /-!
 # Formal Statement Contract (`Challenge.lean`)
 
-Zero-`sorry` specification of all 22 numbered theorem targets (`T1a`–`T5d`) and the
-master conjunction (`ALL`) across the five pillars of the Weyl–Heisenberg Magic
-Obstruction Frontier. Imported identically by `PalomarChallenge.lean` and
-`PalomarSolution.lean` for independent 6-kernel comparator verification.
+Zero-`sorry` specification of all theorem propositions across the five pillars of the
+Weyl–Heisenberg Magic Obstruction Frontier:
+- **Palomar Comparator selection (12 targets):** the bent-function & symplectic obstruction
+  chain (`T2a`–`T2f`, including arbitrary-bent `n = 4` closure `stmt_t2f`) and the exact
+  Weyl–Heisenberg cyclotomic & Super-MUB certificates (`T3a`–`T3d`, `T5b`, `T5c`).
+- **Supporting library propositions outside Comparator:** `T1a`–`T1d`, `T3e`, `T4a`–`T4d`,
+  `T5a`, `T5d`, and the full-library conjunction `stmt_all_weyl_magic_theorems`.
 -/
 
 namespace WeylMagic.Spec
@@ -75,6 +78,12 @@ def stmt_t2e : Prop :=
       (∀ d, 0 < d → d < 16 →
         z4RealExpect4 (deg2Eval4 qMask lin c0) h d = 4 ∨
         z4RealExpect4 (deg2Eval4 qMask lin c0) h d = -4) → False
+
+def stmt_t2f : Prop :=
+  ∀ (f h : Nat → Bool),
+    IsBent 2 f →
+    (∀ d, 0 < d → d < 16 →
+      z4RealExpect4 f h d = 4 ∨ z4RealExpect4 f h d = -4) → False
 
 -- Pillar 3: Non-Flat 2-Torsion WH-MUBs, Super-MUB Anomalies, and alpha-Phase Transition
 def stmt_t3a : Prop :=

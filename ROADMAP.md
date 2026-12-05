@@ -2,7 +2,7 @@
 # ROADMAP.md
 
 ## Released (`v1.0.0`–`v1.1.0` — 2026-11-26 / 2026-11-27)
-- Complete zero-Mathlib Lean 4.35.0 6-kernel formalization of all 5 pillars (`T1a`–`T5d`, 23 Palomar targets, arbitrary-bent $n=4$ bridge, 6 non-vacuity witnesses including nontrivial $n=2$, 8 adversarial refutations; 38 audited declarations).
+- Complete zero-Mathlib Lean 4.35.0 6-kernel formalization of all 5 pillars (12 Palomar Comparator targets `T2a`–`T2f`, `T3a`–`T3d`, `T5b`, `T5c`, plus 12 supporting library theorems in `WeylMagic.Solution`, 6 non-vacuity witnesses including nontrivial $n=2$, 8 adversarial refutations; 39 audited declarations).
 - Eight-engine executed polyglot exact & numerical cross-verification stack (Lean 4.35.0, Rust, Zig, ISO C11, x86-64 NASM, C++20, Python, QGTL, Moonlab WASM) plus source-level Eshkol AD companion specification.
 - Zero-warning AMS-LaTeX preprint + clean-room `dist/arxiv_submission.tar.gz`, WebGL2/2D-fallback Observatory, keyboard-accessible Proof Blueprint DAG, RFC 3161 + OpenTimestamps provenance, true source-code mutation testing, Draft 2020-12 `repo.yaml` validation, and archive registration as `0TH-2026-022`.
 

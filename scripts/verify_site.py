@@ -46,9 +46,11 @@ def main() -> int:
         else:
             errors.extend(check_html(p))
 
+    n_targets = 0
     if bp.exists() and COMP.exists():
         bp_text = bp.read_text(encoding="utf-8")
         comp = json.loads(COMP.read_text(encoding="utf-8"))
+        n_targets = len(comp["theorem_names"])
         for thm in comp["theorem_names"]:
             short = thm.split(".")[-1]
             if short not in bp_text:
@@ -58,7 +60,7 @@ def main() -> int:
         for e in errors:
             print(f"[verify_site] FAIL: {e}", file=sys.stderr)
         return 1
-    print("[verify_site] PASS: Observatory & Blueprint passed CSP, zero-CDN, WCAG, and 23-target Palomar checks")
+    print(f"[verify_site] PASS: Observatory & Blueprint passed CSP, zero-CDN, WCAG, and {n_targets}-target Palomar checks")
     return 0
 
 

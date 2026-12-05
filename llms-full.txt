@@ -4,7 +4,7 @@
 - **Repository:** `https://github.com/0thernes/weyl-magic-obstruction-frontier`
 - **Live Observatory & Blueprint:** `https://0thernes.github.io/weyl-magic-obstruction-frontier/`
 - **Archive ID:** `0TH-2026-022` (registered in `0thernes/0thernes-research-archive`)
-- **Version:** `1.1.0`
+- **Version:** `1.1.2`
 - **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID `0009-0006-8168-9648`, `0_0@0thernes.art`)
 - **Licenses:** Dual REUSE 3.3 — `Apache-2.0` (code, with MIT upstream blocks in `third_party/` and `c/src/qrng_stream.c`) and `CC-BY-4.0` (paper, documentation, data, figures).
 - **Epistemic Hygiene:** Strictly separate `[LEAN-6K]` (machine-checked deductive proofs), `[EXACT-COMP]` (exact integer/cyclotomic/rational computations), `[NUMERICAL-APPROX]` (floating-point optimization/simulation), and `[OPEN]` (unsettled questions). QGTL, Moonlab WASM, and `c/src/qrng_stream.c` (`splitmix64` + `hadamard_mix` from `tsotchke/quantum_rng`) are deterministic classical CPU cross-checks; `eshkol/magic_qgt_ad.esk` is a source-level AD companion specification not compiled/executed in CI.
@@ -39,13 +39,13 @@
 - **$n=5$ SOS rupture (`T4c`):** Explicit SOS certificate proves $\Phi_4(\Psi_5) \ge 3$; ruptured by exact $\mathbb{Z}[i]^{32}$ witness (`norm2 = 254`, `num4 = 11097089024`, $\Phi_4 = 693568064/260144641 \approx 2.666086 < 3$).
 - **AME ceilings (`T4d`):** $\Phi_4(\mathrm{AME}(2,2)) \ge 2$, $\Phi_4(\mathrm{AME}(5,2)) \ge 1879/918$, $\Phi_4(\mathrm{AME}(6,2)) \ge 13/6$.
 
-### Pillar 5 — Divided-Power Char-3 Alltop, Char-5 & Exact QGT (`T5a`–`T5d`, `[LEAN-6K]` + `[EXACT-COMP]`)
-- **Divided-power carry law (`T5a`):** Elementary $\mathbb{Z}_9$ carry-quadratic law and divided-power cross-terms (explicitly crediting Damski et al. `arXiv:2603.15550` for $\mathrm{GR}(9,n)$ existence).
-- **Universal Gauss-sum flatness (`T5b`):** Bilinear Gauss-sum flat-modulus theorem in $\mathbb{Z}[\zeta_9]$.
-- **Exact char-3 & char-5 certificates (`T5c`):** Radix-3 FFT $\mathbb{Z}[\zeta_9]$ certificates for $W(3)^{\otimes 1,2,3}$ (`D = 3, 9, 27`) AND $\mathbb{Z}[\zeta_5]$ certificates for $W(5)^{\otimes 1,2}$ (`D = 5, 25`) inside Lean 4.35.0; $W(3)^{\otimes 4}$ (`D = 81`) verified in Rust & C11 (`[EXACT-COMP]`).
-- **Exact QGT (`T5d`):** $g_{\theta\theta}(\theta) = (1 - D^{-1})/(2 + 2 D^{-1/2}\cos\theta)^2$, cross-checked via QGTL Richardson extrapolation (`max_rel_err = 1.224e-8`).
+### Pillar 5 — Divided-Power Char-3 Alltop, Char-5 & Exact QGT (`T5b`, `T5c` in Comparator; `T5a`, `T5d` supporting library)
+- **Divided-power carry law (`T5a`, outside Comparator):** Elementary $\mathbb{Z}_9$ carry-quadratic law and divided-power cross-terms (explicitly crediting Damski et al. `arXiv:2603.15550` for $\mathrm{GR}(9,n)$ existence).
+- **Universal Gauss-sum flatness (`T5b`, Comparator):** Bilinear Gauss-sum flat-modulus theorem in $\mathbb{Z}[\zeta_9]$.
+- **Exact char-3 & char-5 certificates (`T5c`, Comparator):** Radix-3 FFT $\mathbb{Z}[\zeta_9]$ certificates for $W(3)^{\otimes 1,2,3}$ (`D = 3, 9, 27`) AND $\mathbb{Z}[\zeta_5]$ cyclotomic certificates for Alltop's classical 1980 cubic construction (`DOI:10.1109/TIT.1980.1056185`: `x^3 mod 5` over $\mathbb{F}_5$ and cubic trace over $\mathbb{F}_{25}=\mathbb{F}_5[a]/(a^2-2)$ in basis $\{1,a\}$) for $W(5)^{\otimes 1,2}$ (`D = 5, 25`) inside Lean 4.35.0; $W(3)^{\otimes 4}$ (`D = 81`) verified in Rust & C11 (`[EXACT-COMP]`).
+- **Exact QGT (`T5d`, outside Comparator):** Cleared-denominator algebraic identity underlying $g_{\theta\theta}(\theta) = (1 - D^{-1})/(2 + 2 D^{-1/2}\cos\theta)^2$, cross-checked via QGTL Richardson extrapolation (`max_rel_err = 1.224e-8`).
 
 ## 3. Verification Commands
-- Lean 4.35.0 (all 6 kernels, 38 audited decls): `cd lean && lake build && lake build PalomarChallenge && lake env lean VerifyAxioms.lean && lake check --paranoid && lake comparator --config comparator.json --paranoid`
+- Lean 4.35.0 (all 6 kernels, 12 Palomar Comparator targets / 39 audited decls): `cd lean && lake build && lake build PalomarChallenge && lake env lean VerifyAxioms.lean && lake check --paranoid && lake comparator --config comparator.json --paranoid`
 - Polyglot & true 9-mutant source mutation testing: `just reproduce && python scripts/mutation_check.py`
 - Build Standard v1.2.0 Audit + Draft 2020-12 Schema: `pwsh -File scripts/Audit-Repo.ps1` and `pytest -v tests/test_all.py`

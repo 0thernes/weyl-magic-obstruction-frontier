@@ -10,9 +10,11 @@ public import WeylMagic.Basic
 Provides an elementary ring-free (`ℤ₉` carry-polynomial) formalization of characteristic-3
 product Weyl–Heisenberg MUB fiducials (complementing the Galois-ring `GR(9, n)` existence
 construction of Damski–Bistroń–Ponterio–Czartowski–Życzkowski, `arXiv:2603.15550`, and
-constructively certifying the lower-bound witnesses for Knipfer–Roman–Matcheva–Matchev,
-`arXiv:2607.07197`), together with exact `W(5)^⊗1,2` Alltop certificates and the exact
-Fubini–Study Quantum Geometric Tensor metric along `|Ψ_n(θ)⟩`:
+constructively certifying lower-bound witnesses for Knipfer–Roman–Matcheva–Matchev,
+`arXiv:2607.07197`), together with machine-checked `ℤ[ζ₅]` cyclotomic spectrum certificates
+for Alltop's classical 1980 cubic construction (W. O. Alltop, *IEEE Trans. Inform. Theory*
+26(3):350–354, 1980, DOI `10.1109/TIT.1980.1056185`) over `𝔽₅` and `𝔽₂₅ = 𝔽₅[a]/(a² - 2)`
+and the cleared-denominator algebraic identity underlying the two-stabilizer QGT metric:
 
 1. **T5a (`f3_carry_quadratic_identity` & `divided_power_cubic_diff_mod9`):**
    Proves the exact `𝔽₃` carry-quadratic congruence
@@ -399,9 +401,12 @@ theorem char3_alltop_n1_n2_n3_exact :
     w3SpectrumCounts 3 gChar3_n3 = (1, 26, 702, 0) := by
   decide
 
-/-- Exact `W(5)^⊗1` (`D = 5`, Alltop `g(x) = x³ mod 5`) and `W(5)^⊗2` (`D = 25`,
-    `𝔽₂₅ = 𝔽₅[t]/(t² - 2)`, `Tr((x₀ + x₁ t)³) = 2 x₀³ + 12 x₀ x₁² ≡ 2 x₀³ + 2 x₀ x₁² (mod 5)`)
-    expectations in `ℤ[ζ₅]`. -/
+/-- Classical Alltop (1980) characteristic-5 cubic phase sequences (W. O. Alltop,
+    *IEEE Trans. Inform. Theory* 26(3):350–354, 1980, DOI `10.1109/TIT.1980.1056185`):
+    - `alltop5_n1`: standard 1-coordinate Alltop cubic `x³ mod 5` over `𝔽₅`.
+    - `alltop5_n2`: trace of the cubic over `𝔽₂₅ = 𝔽₅[a]/(a² - 2)` in the basis `{1, a}`,
+      `Tr_{𝔽₂₅/𝔽₅}((x₀ + x₁ a)³) = 2 x₀³ + 12 x₀ x₁² ≡ 2 x₀³ + 2 x₀ x₁² (mod 5)`.
+    Here we specify and machine-check their full `ℤ[ζ₅]` displacement spectra in Lean 4. -/
 def alltop5_n1 (x : Nat) : Nat := (x * x * x) % 5
 def alltop5_n2 (x : Nat) : Nat :=
   let x0 := x % 5; let x1 := x / 5

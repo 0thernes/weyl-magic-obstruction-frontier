@@ -25,8 +25,8 @@ def main() -> int:
         return 1
     raw = AXIOMS_FILE.read_text(encoding="utf-8-sig").replace("\r\n", "\n").strip()
     lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
-    if len(lines) < 38:
-        print(f"ERROR: expected >= 38 audited declarations, found {len(lines)}", file=sys.stderr)
+    if len(lines) < 39:
+        print(f"ERROR: expected >= 39 audited declarations, found {len(lines)}", file=sys.stderr)
         return 1
 
     bad: list[str] = []

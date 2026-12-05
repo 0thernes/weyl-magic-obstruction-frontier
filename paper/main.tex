@@ -96,16 +96,19 @@ $693568064/260144641\approx 2.666086$), and prove universal Cauchy--Schwarz ceil
 for $k$-uniform and $\mathrm{AME}(n,d)$ states (\textbf{T4a--T4d}).
 Fifth, complementing the Galois-ring construction of Damski et al., we formalize an
 elementary ring-free $\Z_9$ divided-power carry-polynomial construction for
-characteristic-3 Alltop MUBs ($W(3)^{\otimes 1,2,3,4}$), certify $W(5)^{\otimes 1,2}$
-lower bounds for Knipfer et al., and prove the exact Fubini--Study Quantum Geometric
-Tensor metric $g_{\theta\theta}(\theta)=(1-D^{-1})/(2+2D^{-1/2}\cos\theta)^2$
-(\textbf{T5a--T5d}). All 22 numbered theorem groups (38 audited declarations including
-an arbitrary-bent $n=4$ kernel bridge, six non-vacuity witnesses, and eight adversarial
-refutations) are formally proved in zero-Mathlib Lean~4.35.0 within
-\texttt{[propext, Classical.choice, Quot.sound]} and cross-checked across six independent
-Lean kernels plus seven additional executed polyglot engines (Rust, Zig, ISO~C11 with
-x86-64 NASM assembly, C++20, Python, QGTL, and Moonlab WASM, alongside a source-level
-Eshkol AD companion specification).
+characteristic-3 Alltop MUBs ($W(3)^{\otimes 1,2,3,4}$), machine-check concrete
+$\Z[\zeta_5]$ cyclotomic certificates for Alltop's classical 1980 cubic construction
+over $\F_5$ and $\F_{25}=\F_5[a]/(a^2-2)$ ($W(5)^{\otimes 1,2}$, certifying lower bounds
+for Knipfer et al.), and prove the exact Fubini--Study Quantum Geometric Tensor metric
+$g_{\theta\theta}(\theta)=(1-D^{-1})/(2+2D^{-1/2}\cos\theta)^2$ (\textbf{T5a--T5d}).
+All theorem groups across all five pillars (39 audited declarations including the
+12-target Palomar Comparator contract \textbf{T2a--T2f}, \textbf{T3a--T3d},
+\textbf{T5b--T5c}, 12 supporting library lemmas in \texttt{WeylMagic.Solution},
+six non-vacuity witnesses, and eight adversarial refutations) are formally proved in
+zero-Mathlib Lean~4.35.0 within \texttt{[propext, Classical.choice, Quot.sound]} and
+cross-checked across six independent Lean kernels plus seven additional executed polyglot
+engines (Rust, Zig, ISO~C11 with x86-64 NASM assembly, C++20, Python, QGTL, and Moonlab
+WASM, alongside a source-level Eshkol AD companion specification).
 \end{abstract}
 
 \maketitle
@@ -206,20 +209,20 @@ simulation (C++20, QGTL, Moonlab WASM); and
 \toprule
 \textbf{ID} & \textbf{Tag} & \textbf{Summary of Verified Mathematical Statement} & \textbf{Lean Target} \\
 \midrule
-T1a--T1c & \taglean & For all odd $n\ge 3$, $2^n(2^n-2)^2\neq K^2$; no pure $n$-qubit state has MUB Pauli spectrum $|c_P|^2\in\{0,2^{-n}\}$ (zero subgroup or equimodularity assumptions). & \texttt{prove\_t1a..c} \\
-T1d & \taglean & Sharpness at $n=1$ ($2^1-2=0$) and $n=2$ ($\Z[i]^4$ fiducial $(1,1,1,i)$, $\Phi_4=7/4$). & \texttt{prove\_t1d} \\
-T2a & \taglean & Universal symplectic rigidity for all $n$: MUB resolution of identity forces $H^\perp\subseteq H$ (maximal Lagrangian if isotropic). & \texttt{prove\_t2a} \\
-T2b & \taglean & Universal Fermat locking for all $m$: $R^2+I^2=4^m$ forces $(R,I)\in\{(\pm 2^m,0),(0,\pm 2^m)\}$ ($\Z_4$ phase locking, eliminating $\Z_8$). & \texttt{prove\_t2b} \\
-T2c & \taglean & Universal Poisson summation and Rothaus's 1976 degree bound $\deg_{\mathrm{ANF}}(f)\le m$ for every bent $f:\F_2^{2m}\to\F_2$ ($m\ge 2$). & \texttt{prove\_t2c} \\
-T2d--T2e & \taglean & Exactly 28 bent quadratic forms (896 bent functions) on $\F_2^4$; every one has a zero-sum 3-hyperplane triple contradicting $\sum_{E_a}h\equiv 1\pmod 2$. & \texttt{prove\_t2d..e} \\
-T3a--T3b & \taglean & Exact $\Z[\zeta_8]^8$ ($W(4)\otimes W(2)$) and $\Z[\zeta_8]^{16}$ ($W(4)\otimes W(4)$) WH-MUB fiducials with exact flat spectra. & \texttt{prove\_t3a..b} \\
-T3c--T3e & \taglean & Exact $\Z[i]$ Super-MUB witnesses $v_{4,2},v_{4,4}$ beat WH-MUB at $\alpha=2,3$ and cross over at $\alpha=4$; strict order-16 hierarchy. & \texttt{prove\_t3c..e} \\
-T4a--T4b & \taglean & Universal 3-stratum Parseval for $|\Psi_n(\theta)\rangle$, $n=1,2,3$ unification, exact $n=4$ cubic $453t^3-651t^2+311t-49=0$ bracket and convexity. & \texttt{prove\_t4a..b} \\
-T4c & \taglean & Universal $n=5$ SOS floor $\Phi_4(\Psi_5)\ge 3$ vs.\ $\Z[i]^{32}$ rupture witness $\Phi_4=693568064/260144641<3$. & \texttt{prove\_t4c} \\
-T4d & \taglean & Universal $k$-uniform / $\mathrm{AME}(n,d)$ Cauchy--Schwarz magic ceiling; exact corollaries for $\mathrm{AME}(2,2),(5,2),(6,2)$. & \texttt{prove\_t4d} \\
-T5a--T5b & \taglean & Exact $\F_3$ carry-quadratic identity mod~9, universal divided-power difference, and universal bilinear Gauss-sum flat-modulus theorem. & \texttt{prove\_t5a..b} \\
-T5c & \taglean & Exact $\Z[\zeta_9]$ ($W(3)^{\otimes 1,2,3}$) and $\Z[\zeta_5]$ ($W(5)^{\otimes 1,2}$) Alltop MUB certificates; $W(3)^{\otimes 4}$ ($D=81$) verified \tagcomp. & \texttt{prove\_t5c} \\
-T5d & \taglean & Universal cleared-denominator proof of Fubini--Study QGT metric $g_{\theta\theta}=(1-D^{-1})/(2+2D^{-1/2}\cos\theta)^2$. & \texttt{prove\_t5d} \\
+T1a--T1c & \taglean & For all odd $n\ge 3$, $2^n(2^n-2)^2\neq K^2$; no integer spectrum obeys \texttt{IsScaledPauliMUBSpectrum} (paper eq.~\eqref{eq:pauli-idemp} connects physical states; outside Comparator). & \texttt{Solution.prove\_t1a..c} \\
+T1d & \taglean & Sharpness at $n=1$ ($2^1-2=0$) and $n=2$ ($\Z[i]^4$ fiducial $(1,1,1,i)$, $\Phi_4=7/4$; outside Comparator). & \texttt{Solution.prove\_t1d} \\
+T2a & \taglean & Universal symplectic rigidity for all $n$: MUB resolution of identity forces $H^\perp\subseteq H$ (Comparator). & \texttt{Palomar.prove\_t2a} \\
+T2b & \taglean & Universal Fermat locking for all $m$: $R^2+I^2=4^m$ forces $(R,I)\in\{(\pm 2^m,0),(0,\pm 2^m)\}$ (Comparator). & \texttt{Palomar.prove\_t2b} \\
+T2c & \taglean & Universal Poisson summation and Rothaus's 1976 degree bound $\deg_{\mathrm{ANF}}(f)\le m$ for every bent $f:\F_2^{2m}\to\F_2$ ($m\ge 2$; Comparator). & \texttt{Palomar.prove\_t2c} \\
+T2d--T2f & \taglean & Exactly 28 bent quadratic forms (896 bent functions) on $\F_2^4$; universal 3-hyperplane zero-sum triple and complete $n=4$ $\Z_4$ rupture closed directly from arbitrary \texttt{IsBent 2 f} (Comparator). & \texttt{Palomar.prove\_t2d..f} \\
+T3a--T3b & \taglean & Exact $\Z[\zeta_8]^8$ ($W(4)\otimes W(2)$) and $\Z[\zeta_8]^{16}$ ($W(4)\otimes W(4)$) WH-MUB fiducials with exact flat spectra (Comparator). & \texttt{Palomar.prove\_t3a..b} \\
+T3c--T3d & \taglean & Exact $\Z[i]$ Super-MUB witnesses $v_{4,2},v_{4,4}$ beat WH-MUB at $\alpha=2,3$ and cross over at $\alpha=4$ (Comparator, 0 axioms); order-16 constant chain \texttt{T3e} outside Comparator. & \texttt{Palomar.prove\_t3c..d} \\
+T4a--T4b & \taglean & Universal 3-stratum Parseval polynomial, $n=1,2,3$ identities, exact $n=4$ cubic $453t^3-651t^2+311t-49=0$ bracket and convexity (outside Comparator; state derivation in Sec.~\ref{sec:pillar4}). & \texttt{Solution.prove\_t4a..b} \\
+T4c & \taglean & Universal $n=5$ SOS floor $\ge 3$ on \texttt{twoStabPhi4Num 16} vs.\ $\Z[i]^{32}$ rupture witness $\Phi_4=693568064/260144641<3$ (outside Comparator). & \texttt{Solution.prove\_t4c} \\
+T4d & \taglean & Discrete Cauchy--Schwarz inequality and fixed-pair bounds for $\mathrm{AME}(2,2),(5,2),(6,2)$ (outside Comparator; stratum count in Sec.~\ref{sec:pillar4}). & \texttt{Solution.prove\_t4d} \\
+T5a--T5b & \taglean & Single-coordinate $\F_3$ carry congruence and polynomial expansions (\texttt{T5a}, outside Comparator); universal $\Z[\zeta_9]$ bilinear Gauss-sum flat-modulus theorem (\texttt{T5b}, Comparator). & \texttt{Palomar.prove\_t5b} \\
+T5c & \taglean & Exact radix-3 FFT $\Z[\zeta_9]$ ($W(3)^{\otimes 1,2,3}$) and $\Z[\zeta_5]$ ($W(5)^{\otimes 1,2}$, certifying Alltop's 1980 cubic/$\F_{25}$-trace phases \cite{Alltop1980Complex}) WH-MUB certificates (Comparator); $W(3)^{\otimes 4}$ \tagcomp. & \texttt{Palomar.prove\_t5c} \\
+T5d & \taglean & Cleared-denominator integer identity underlying $g_{\theta\theta}=(1-D^{-1})/(2+2D^{-1/2}\cos\theta)^2$ (outside Comparator; differentiation in Sec.~\ref{sec:pillar5}). & \texttt{Solution.prove\_t5d} \\
 N1--N3 & \tagnum & Order-8/16 Riemannian L-BFGS landscapes; $\alpha=4$ re-optimized Super-MUBs; 4-qubit $|\Psi_4(\theta^*)\rangle$ unbeaten across restarts. & C++20/Moonlab \\
 O1--O4 & \tagopen & Strong Form at even $n\ge 6$; non-subgroup $n=4$ exclusion; non-cyclic WH-SIC proof; global optimality of $|\Psi_4(\theta^*)\rangle$. & Open \\
 \bottomrule
@@ -652,8 +655,13 @@ exact lower-bound witnesses for Knipfer et al.\ \cite{Knipfer2026TwoQutrit}.
   $W(3)^{\otimes 1}$ ($\{9^1, 0^2, 3^6\}$), $W(3)^{\otimes 2}$ ($\{81^1, 0^8, 9^{72}\}$,
   $\Phi_4=17/9$), and $W(3)^{\otimes 3}$ ($\{729^1, 0^{26}, 27^{702}\}$, $\Phi_4=53/27$),
   while $W(3)^{\otimes 4}$ (counts $6561^1$, $0^{80}$, $81^{6480}$) is verified in exact
-  $\Z[\zeta_9]$ in C11 and Rust (\tagcomp). Likewise, $\Z[\zeta_5]$ Alltop fiducials are
-  kernel-certified for $W(5)^{\otimes 1}$ ($\Phi_4=9/5$) and $W(5)^{\otimes 2}$
+  $\Z[\zeta_9]$ in C11 and Rust (\tagcomp). Likewise, for characteristic~$5$, we take
+  Alltop's classical 1980 cubic construction \cite{Alltop1980Complex}---specifically the
+  standard one-coordinate Alltop cubic $x^3\bmod 5$ over $\F_5$ and the trace of the
+  cubic over $\F_{25}=\F_5[a]/(a^2-2)$ in the basis $\{1,a\}$,
+  $\Tr_{\F_{25}/\F_5}((x_0+x_1 a)^3)=2x_0^3+2x_0 x_1^2\pmod 5$---and specify and
+  machine-check their concrete $\Z[\zeta_5]$ cyclotomic displacement-spectrum
+  certificates in Lean~4 for $W(5)^{\otimes 1}$ ($\Phi_4=9/5$) and $W(5)^{\otimes 2}$
   ($\Phi_4=49/25$), certifying the two-qutrit and two-ququint benchmarks $\ln(81/17)$
   and $\ln(625/49)$ of \cite{Knipfer2026TwoQutrit} (\Cref{fig:char}).
   \item \emph{(\textbf{T5d} Exact Two-Stabilizer QGT Metric)} For every $D\ge 2$ and every
@@ -681,16 +689,24 @@ exact lower-bound witnesses for Knipfer et al.\ \cite{Knipfer2026TwoQutrit}.
 \section{Formal Verification Architecture and Polyglot Differential Audit}\label{sec:verif}
 
 Our formalization uses zero-Mathlib Lean~4.35.0 \cite{Moura2021Lean4} with Lean's
-native \texttt{module} system and strict \texttt{autoImplicit = false}. The specification
-contract (\texttt{Challenge.lean}) defines all 22 theorem propositions (\textbf{T1a--T5d})
-plus their master conjunction without \texttt{sorry}. \texttt{PalomarChallenge.lean}
-declares the 23 proof obligations for \texttt{lake comparator} (run with
-\texttt{--config comparator.json --paranoid}),
-which verifies definitional statement equivalence against \texttt{PalomarSolution.lean}
-and checks all 23 targets across six independent Lean typecheckers (\texttt{lean},
+native \texttt{module} system and strict \texttt{autoImplicit = false}. The full
+specification contract (\texttt{Challenge.lean}) defines every theorem proposition
+across all five pillars without \texttt{sorry}. For Palomar Registry verification,
+\texttt{PalomarChallenge.lean}, \texttt{PalomarSolution.lean}, and \texttt{comparator.json}
+are scoped strictly to the \textbf{12 self-contained Comparator targets} requiring no external
+physical-state derivations: the bent-function and symplectic obstruction chain
+(\textbf{T2a--T2f}, including arbitrary-bent $n=4$ closure \texttt{prove\_t2f}) and the
+exact Weyl--Heisenberg cyclotomic and Super-MUB certificates (\textbf{T3a--T3d},
+\textbf{T5b}, \textbf{T5c}). \texttt{lake comparator --config comparator.json --paranoid}
+verifies definitional statement equivalence against \texttt{PalomarSolution.lean} and
+replays all 12 targets across six independent Lean typecheckers (\texttt{lean},
 \texttt{leanchecker-paranoid}, \texttt{lean4lean}, \texttt{nanoda}, \texttt{con-leche},
-\texttt{con-ron}). \texttt{VerifyAxioms.lean} audits all 38 declarations (23 Palomar
-targets, the kernel-closed arbitrary-bent $n=4$ bridge
+\texttt{con-ron}). Supporting arithmetic and algebraic lemmas whose physical-state
+reductions reside in paper prose (\textbf{T1a--T1d}, \textbf{T3e}, \textbf{T4a--T4d},
+\textbf{T5a}, \textbf{T5d}, and the full-library conjunction) remain formally proved in
+\texttt{WeylMagic.Solution} outside Comparator scope. \texttt{VerifyAxioms.lean} audits
+all 39 declarations (12 Palomar Comparator targets, 12 supporting
+\texttt{WeylMagic.Solution} theorems, the underlying arbitrary-bent $n=4$ bridge
 \texttt{n4\_\allowbreak z4\_\allowbreak bent\_\allowbreak hyperplane\_\allowbreak rupture\_\allowbreak arbitrary\_\allowbreak bent}, 6 non-vacuity witnesses in
 \texttt{NonVacuity.lean} including nontrivial $n=2$ Pauli idempotence with $K=4$, and
 8 adversarial boundary refutations in \texttt{AdversarialTests.lean}); every declaration
@@ -714,7 +730,7 @@ experiment is performed or claimed.
 \toprule
 \textbf{Engine} & \textbf{Tier} & \textbf{Verified Scope and Measured Output} & \textbf{Status} \\
 \midrule
-Lean 4.35.0 (6 kernels) & \taglean & All 22 theorem groups + ALL + $n=4$ bent bridge + 6 non-vacuity + 8 adversarial (38 audited decls). & 0 errors, 0 warn \\
+Lean 4.35.0 (6 kernels) & \taglean & 12 Palomar Comparator targets (\textbf{T2a--T2f}, \textbf{T3a--T3d}, \textbf{T5b--T5c}) + 12 supporting \texttt{Solution} lemmas + bridge + 6 non-vacuity + 8 adversarial (39 audited decls). & 0 errors, 0 warn \\
 Rust (safe \texttt{i128}) & \tagcomp & \texttt{\#![forbid(unsafe\_code)]}: 65{,}536 $\F_2^4$ bent scan, $\Z[\zeta_8]$, $\Z[i]$ Super-MUBs, $n=5$, $W(3)^{\otimes 1..4}$. & 4/4 tests, clippy 0 \\
 Zig (comptime) & \tagcomp & Comptime FWHT-16/32 exact \texttt{i128} differential verifier matching Lean/Rust bit-for-bit. & 1/1 test, 0 warn \\
 ISO C11 + x86-64 ASM & \tagcomp & Strict \texttt{-std=c11 -Wpedantic -Werror}; 1.56$\times$ FWHT-16 ASM speedup; 100k fuzz checks + CBMC. & All PASS, 0 warn \\
@@ -734,11 +750,16 @@ Primary arXiv preprints \cite{Liu2026MaximalMagic,Damski2026ProductWH,Knipfer202
 were retrieved and inspected directly on November~26, 2026, alongside foundational
 references \cite{Rothaus1976Bent,Alltop1980Complex,Klappenecker2004MUB,Wootters1989MUB,Bandyopadhyay2002MUB,Gross2006Hudsons,Zauner2011QuantumDesigns,Hoggar1998Lines,Huber2017AME,Provost1980Riemannian}.
 Every DOI and arXiv identifier in the bibliography was verified live against Crossref and
-arXiv APIs with retraction screening via \texttt{scripts/check\_citations.py}. Importantly,
-our prior-art check confirmed that Damski et al.\ \cite{Damski2026ProductWH} already proved
-existence of $W(p)^{\otimes n}$-MUB fiducials for $p=3$ via Galois rings $\mathrm{GR}(9,n)$;
-accordingly, Pillar~5 claims an elementary ring-free divided-power $\Z_9$ formulation and
-zero-Mathlib Lean~4 formalization rather than first existence of char-3 MUBs.
+arXiv APIs with retraction screening via \texttt{scripts/check\_citations.py}. Importantly, our prior-art check confirmed two classical and contemporary attributions
+for Pillar~5: (i)~Damski et al.\ \cite{Damski2026ProductWH} already proved existence of
+$W(p)^{\otimes n}$-MUB fiducials for $p=3$ via Galois rings $\mathrm{GR}(9,n)$, so our
+characteristic-3 contribution is an elementary ring-free divided-power $\Z_9$ formulation
+and zero-Mathlib Lean~4 formalization rather than first existence; and (ii)~the
+characteristic-5 phase sequences certified in \textbf{T5c} come directly from Alltop's
+classical 1980 cubic construction \cite{Alltop1980Complex} ($x^3\bmod 5$ over $\F_5$ and
+$\Tr_{\F_{25}/\F_5}((x_0+x_1 a)^3)$ over $\F_{25}=\F_5[a]/(a^2-2)$ in basis $\{1,a\}$),
+so our characteristic-5 contribution is specifying and machine-checking these concrete
+$\Z[\zeta_5]$ cyclotomic certificates in Lean~4 rather than originating Alltop's sequences.
 
 \subsection{Threats to Validity and Explicit Limitations}
 \begin{enumerate}[leftmargin=1.8em]
