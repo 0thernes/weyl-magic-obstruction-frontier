@@ -6,26 +6,36 @@ release_version: "1.1.2"
 project:
   name: "The 2-Adic Magic Obstruction, Quaternary Bent-Hyperplane Rupture, Super-MUB Torsion Anomalies, and Divided-Power Characteristic-3 Alltop Constructions Across Product Weyl-Heisenberg Groups"
   description: >-
-    Zero-Mathlib Lean 4.35.0 formalization (38 audited declarations strictly within
-    [propext, Classical.choice, Quot.sound], zero sorry outside statement-only
-    PalomarChallenge.lean, zero native_decide, verified across all 6 independent proof
-    kernels) establishing five linked pillars on extremal Stabilizer Renyi Entropy
-    M_alpha across product Weyl-Heisenberg groups: (I) unconditional universal 2-adic
-    odd-qubit WH-MUB obstruction for all odd n >= 3 (T1a-T1d, sharp at n = 1, 2);
-    (II) universal symplectic Lagrangian rigidity, Fermat Gaussian-square phase locking,
-    Rothaus's (1976) bent-function degree bound for all m >= 2, exhaustive F_2^4
-    bent classification (896 bent quadratics), and complete n = 4 Z_4 bent-hyperplane
-    rupture closed end-to-end inside Lean for arbitrary IsBent 2 f (T2a-T2e +
-    n4_z4_bent_hyperplane_rupture_arbitrary_bent); (III) exact Z[zeta_8] WH-MUB
-    fiducials and exact Z[i] Super-MUB witnesses in W(4) x W(2) and W(4) x W(4)
-    strictly beating WH-MUB at alpha = 2, 3 while crossing above WH-MUB at alpha = 4,
-    plus the four-tier order-16 phase hierarchy (T3a-T3e); (IV) universal three-stratum
-    two-stabilizer Parseval tower unifying n = 1, 2, 3, exact n = 4 stationary cubic,
-    exact n = 5 SOS floor >= 3 ruptured by a Z[i]^32 witness (Phi_4 ~= 2.666086), and
-    universal k-uniform/AME Cauchy-Schwarz magic ceilings (T4a-T4d); and (V) elementary
-    ring-free Z_9 carry-quadratic divided-power char-3 Alltop MUBs for W(3)^tensor-{1,2,3}
-    (extended to D = 81 in Rust/C11), Z[zeta_5] certificates for W(5)^tensor-{1,2}, and
-    exact Fubini-Study Quantum Geometric Tensor metric g_{theta,theta} (T5a-T5d).
+    Zero-Mathlib Lean 4.35.0 formalization (23 Palomar Comparator targets T1a-T5d plus
+    master conjunction, and 15 additional non-vacuity, adversarial, and arbitrary-bent
+    bridge declarations audited strictly within [propext, Classical.choice, Quot.sound]
+    with zero sorry outside statement-only PalomarChallenge.lean and zero native_decide)
+    supporting five linked pillars on extremal Stabilizer Renyi Entropy M_alpha across
+    product Weyl-Heisenberg groups: (I) 2-adic odd-n >= 3 impossibility of
+    IsScaledPauliMUBSpectrum n s (T1a-T1d, sharp at n = 1, 2; connecting physical
+    odd-qubit WH-MUB states to IsScaledPauliMUBSpectrum is a separate paper derivation);
+    (II) symplectic coisotropy H^perp <= H, Fermat Gaussian-square axis locking,
+    an independent universal proof of Rothaus's (1976) bent-function degree bound
+    deg_ANF(f) <= m for all m >= 2 (T2c), exhaustive F_2^4 quadratic bent classification
+    (28 forms / 896 functions), and n = 4 Z_4 bent-hyperplane rupture (T2a-T2e, plus
+    arbitrary-bent bridge n4_z4_bent_hyperplane_rupture_arbitrary_bent); (III) exact
+    Z[zeta_8] WH-MUB fiducials and exact Z[i] Super-MUB witnesses in W(4) x W(2) and
+    W(4) x W(4) beating WH-MUB at alpha = 2, 3 while reversing at alpha = 4, plus the
+    four-tier order-16 inequality chain (T3a-T3e); (IV) algebraic Parseval, stationary-cubic
+    bracket/convexity, and n = 5 SOS lower-bound (>= 3) theorems for the stipulated
+    integer polynomials twoStabParsevalNum / twoStabPhi4Num / n4Phi4Scaled2 alongside the
+    exact Z[i]^32 vector calculation n5RuptureVec (T4a-T4c; linking those polynomials to
+    Pauli moments of physical two-stabilizer states is a separate paper derivation), plus
+    general discrete Cauchy-Schwarz and arithmetic inequalities for the constants (9, 3),
+    (918, 31), (3402, 63) (T4d; counting vanishing low-weight Pauli strata of k-uniform/AME
+    states is a separate paper argument); and (V) single-coordinate F_3 carry congruence
+    mod 9 plus cubic/trilinear integer expansion identities (T5a; general char-3 extension
+    constructions remain in the paper), Z[zeta_9] bilinear Gauss-sum flat-modulus lemma
+    (T5b), exact Z[zeta_9] certificates for W(3)^tensor-{1,2,3} and Z[zeta_5] certificates
+    for W(5)^tensor-{1,2} (T5c; D = 81 verified outside Lean in Rust/C11), and the
+    cleared-denominator integer identity underlying g_{theta,theta} under D*s^2 = q^2 and
+    c^2 + sigma^2 = q^2 (T5d; identifying it with Fubini-Study differentiation of
+    |Psi_n(theta)> is a separate paper derivation).
   authors:
     - name: "Alexander Stephen Donahue"
       github: "0thernes"
@@ -58,10 +68,24 @@ sources:
         github: "0thernes"
         orcid: "0009-0006-8168-9648"
     id: "https://github.com/0thernes/weyl-magic-obstruction-frontier"
-    type: "original-proof"
+    type: "preprint"
     relationship: "other"
     author_endorsement: "participated"
-    note: "Original proofs of Pillars I-V (T1a-T5d and arbitrary-bent n = 4 rupture bridge) formalized alongside AMS-LaTeX preprint paper/main.tex."
+    note: >-
+      Author's independent preprint (paper/main.tex) accompanying the formalization.
+      Original results formalized here are T1a-T1d, T2a-T2b, T2d-T2e (plus the
+      arbitrary-bent n = 4 bridge), T3a-T3e, T4a-T4d, and T5a-T5d; T2c independently
+      proves the previously known Rothaus (1976) bent-function degree bound.
+  - title: "On 'bent' functions"
+    authors:
+      - "Oscar S. Rothaus"
+    id: "https://doi.org/10.1016/0097-3165(76)90024-8"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      T2c (prove_t2c / rothaus_degree_bound_all_m) independently proves Rothaus's
+      classical bent-function ANF degree bound deg_ANF(f) <= m for all m >= 2 from
+      scratch in zero-Mathlib Lean 4.35.0.
   - title: "Stabilizer Rényi entropy"
     authors:
       - "Lorenzo Leone"
@@ -71,13 +95,6 @@ sources:
     type: "paper"
     relationship: "background"
     note: "Foundational definition of Stabilizer Rényi Entropy M_alpha and 2*alpha-th Pauli moments."
-  - title: "On 'bent' functions"
-    authors:
-      - "Oscar S. Rothaus"
-    id: "https://doi.org/10.1016/0097-3165(76)90024-8"
-    type: "paper"
-    relationship: "background"
-    note: "Universal zero-Mathlib Lean 4.35.0 proof of deg_ANF(f) <= m for all m >= 2 (T2c), independently proved from scratch."
   - title: "Maximal Magic for Two-qubit States"
     authors:
       - "Qiaofeng Liu"
@@ -86,7 +103,7 @@ sources:
     id: "https://arxiv.org/abs/2502.17550"
     type: "paper"
     relationship: "background"
-    note: "Refutes Part II for all odd n >= 5 (T1c) and sharpens Part I into a logical dichotomy via exact Super-MUB torsion anomalies in W(4) x W(2) and W(4) x W(4) (T3a-T3e)."
+    note: "Context for the two-qubit and higher-order maximal-magic conjectures addressed in Pillars I and III (T1a-T1d, T3a-T3e)."
   - title: "Product Weyl--Heisenberg covariant mutually unbiased bases and extremal non-stabilizerness"
     authors:
       - "Bogdan S. Damski"
@@ -97,7 +114,7 @@ sources:
     id: "https://arxiv.org/abs/2603.15550"
     type: "paper"
     relationship: "background"
-    note: "Settles Strong Form of Conjecture 1 for all odd n >= 3 (T1c) and equimodular n = 4 (T2e); complements GR(9,n) char-3 MUB existence with a ring-free Z_9 divided-power carry-quadratic formalization (T5a-T5c)."
+    note: "Poses Conjecture 1 on product WH-MUBs and establishes Galois-ring GR(9,n) char-3 MUB existence; Pillars I, II, and V supply the 2-adic odd-n spectrum obstruction (T1a-T1c), n = 4 Z_4 bent-hyperplane rupture (T2e), and Z_9 carry-quadratic / Z[zeta_9] certificates (T5a-T5c)."
   - title: "Analytical Landscape of Maximal Magic for Two-Qutrit States and Beyond"
     authors:
       - "Marco Knipfer"
@@ -107,18 +124,31 @@ sources:
     id: "https://arxiv.org/abs/2607.07197"
     type: "paper"
     relationship: "background"
-    note: "Provides machine-checked exact Z[zeta_5] WH-MUB lower-bound certificates for W(5)^tensor-{1,2} (T5c)."
+    note: "Context for odd-prime qudit maximal magic; T5c provides exact Z[zeta_5] WH-MUB certificates for W(5)^tensor-{1,2}."
 
 status:
   scope: >-
-    Unconditional zero-Mathlib Lean 4.35.0 proofs of all 22 numbered theorem groups
-    (T1a-T5d), arbitrary-bent n = 4 kernel bridge, master conjunction, 6 NonVacuity
-    witnesses (including nontrivial n = 2 Pauli-MUB witness), and 8 AdversarialTests
-    boundary refutations (38 audited declarations). Open questions explicitly excluded:
-    non-equimodular global optimality of |Psi_4(theta*)> over C^16, strong form for
-    even n >= 6 qubits, non-cyclic WH-SIC exclusion in W(4) x W(2) and W(4) x W(4),
-    and continuous closed-form Super-MUB families in alpha. Full statement-fidelity map
-    in docs/statement-fidelity.md.
+    Zero-Mathlib Lean 4.35.0 proofs of all 23 Palomar Comparator targets (T1a-T5d and
+    master conjunction) plus 15 auxiliary declarations (arbitrary-bent n = 4 bridge,
+    6 NonVacuity witnesses, and 8 AdversarialTests boundary refutations; 38 audited
+    declarations total). Explicit formalization boundaries documented in
+    docs/statement-fidelity.md and LIMITATIONS.md: (1) T1c proves
+    ¬ IsScaledPauliMUBSpectrum n s for odd n >= 3, while deriving IsScaledPauliMUBSpectrum
+    from a physical odd-qubit WH-MUB state is a separate paper step; (2) T4a-T4c prove
+    polynomial identities, cubic brackets/convexity, and the n = 5 SOS lower bound >= 3
+    for the stipulated integer polynomials twoStabParsevalNum / twoStabPhi4Num /
+    n4Phi4Scaled2 alongside the separate Z[i]^32 calculation n5RuptureVec, while linking
+    those polynomials to Pauli moments of physical two-stabilizer states |Psi_n(theta)> is
+    a separate paper step; (3) T4d proves discrete Cauchy-Schwarz and arithmetic bounds
+    for (9, 3), (918, 31), (3402, 63), while counting vanishing low-weight Pauli strata
+    of k-uniform/AME states is a separate paper step; (4) T5a proves the single-coordinate
+    F_3 carry congruence mod 9 and two integer polynomial expansion identities rather than
+    a general divided-power char-3 extension construction; (5) T5d proves a cleared-denominator
+    integer polynomial identity under D*s^2 = q^2 and c^2 + sigma^2 = q^2 rather than
+    defining |Psi_n(theta)> or differentiating the Fubini-Study metric tensor in Lean.
+    Open questions explicitly excluded: non-equimodular global optimality of |Psi_4(theta*)>
+    over C^16, strong form for even n >= 6 qubits, non-cyclic WH-SIC exclusion in
+    W(4) x W(2) and W(4) x W(4), and continuous closed-form Super-MUB families in alpha.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -135,15 +165,17 @@ automation:
         - "Gemini (Antigravity)"
       framework: "Antigravity"
       notes: >-
-        Assisted with zero-Mathlib Lean 4.35.0 proof engineering, 8-engine polyglot
-        differential verification (Rust, Zig, ISO C11 + x86-64 NASM, C++20, Python,
-        QGTL, Moonlab WASM), and AMS-LaTeX manuscript preparation under human direction.
+        Assisted with zero-Mathlib Lean 4.35.0 proof engineering, polyglot exact
+        arithmetic and numerical cross-checks (Rust, Zig, ISO C11 + x86-64 NASM,
+        C++20, Python, QGTL, Moonlab WASM), and AMS-LaTeX manuscript preparation
+        under human direction.
 
 review:
   status: "self-assessed"
   notes: >-
-    Not externally peer-reviewed. All 38 audited declarations strictly use
-    [propext, Classical.choice, Quot.sound] and pass all 6 independent Lean 4.35.0
-    proof kernels inside bubblewrap on Ubuntu CI plus a live tamper-injecting negative
-    gate, 8 executed polyglot engines, 9/9 real source-code mutation kills, and 17/17
-    live Crossref/arXiv citation verification.
+    Independent research preprint; not externally peer-reviewed. All 38 audited
+    declarations in VerifyAxioms.lean depend strictly on [propext, Classical.choice,
+    Quot.sound]. Repository CI (.github/workflows/ci.yml) runs lake check --paranoid,
+    lake comparator --config comparator.json --paranoid, a tamper-injecting negative
+    gate, polyglot exact/numerical tests, mutation checks, and citation checks; those
+    repository CI runs are separate from any official Palomar Registry verification run.
