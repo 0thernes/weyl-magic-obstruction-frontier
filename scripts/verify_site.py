@@ -60,7 +60,10 @@ def main() -> int:
         for e in errors:
             print(f"[verify_site] FAIL: {e}", file=sys.stderr)
         return 1
-    print(f"[verify_site] PASS: Observatory & Blueprint passed CSP, zero-CDN, WCAG, and {n_targets}-target Palomar checks")
+    print(
+        f"[verify_site] PASS: Observatory & Blueprint passed CSP, zero-CDN, WCAG, "
+        f"and {n_targets}-target Palomar checks"
+    )
     return 0
 
 
