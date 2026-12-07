@@ -272,12 +272,14 @@ theorem sumZ9_swap (M N : Nat) (f : Nat → Nat → Zeta9) :
   | zero => simp [sumZ9, sumZ9_zero]
   | succ k ih => simp only [sumZ9, ih, ← sumZ9_add]
 
-/-- **T5b (Universal Gauss-Sum Flat-Modulus Identity in `ℤ[ζ₉]`):**
-    For ANY `D ≥ 1`, ANY phase sequence `χ : Nat → Zeta9`, and ANY group translation
-    `shift : Nat → Nat → Nat` re-indexing `∑_{x,y} χ(x) conj(χ(y)) = ∑_h ∑_y χ(shift h y) conj(χ(y))`:
-    if the `h = 0` diagonal sum equals `Zeta9.ofInt D` and EVERY nonzero shift `h > 0`
-    yields a vanishing character sum `∑_{y < D} χ(shift h y) conj(χ(y)) = 0`, then
-    `|∑_{x < D} χ(x)|² = Zeta9.ofInt D` identically! -/
+/-- **T5b (Supporting Conditional Autocorrelation Flatness Criterion in `ℤ[ζ₉]`):**
+    For ANY `D ≥ 1`, ANY sequence `χ : Nat → Zeta9`, and ANY reindexing `shift : Nat → Nat → Nat`
+    satisfying (i) inner-sum reindexing `∑_{x} χ(x) conj(χ(y)) = ∑_h χ(shift h y) conj(χ(y))`,
+    (ii) zero-shift sum `∑_{y < D} χ(shift 0 y) conj(χ(y)) = Zeta9.ofInt D`, and
+    (iii) vanishing at every nonzero shift `0 < h < D`, the squared modulus satisfies
+    `|∑_{x < D} χ(x)|² = Zeta9.ofInt D`. (Instantiated at `D = 3` in `NonVacuity.lean`;
+    general char-3 divided-power bilinear shift hypotheses are derived in paper Sec. 6,
+    while `T5c` certifies `D = 3, 9, 27` directly via radix-3 FFT.) -/
 theorem universal_gauss_sum_flat_modulus (D : Nat) (hD : 0 < D) (χ : Nat → Zeta9)
     (shift : Nat → Nat → Nat)
     (hreindex : ∀ y, y < D →
@@ -401,12 +403,14 @@ theorem char3_alltop_n1_n2_n3_exact :
     w3SpectrumCounts 3 gChar3_n3 = (1, 26, 702, 0) := by
   decide
 
-/-- Classical Alltop (1980) characteristic-5 cubic phase sequences (W. O. Alltop,
-    *IEEE Trans. Inform. Theory* 26(3):350–354, 1980, DOI `10.1109/TIT.1980.1056185`):
-    - `alltop5_n1`: standard 1-coordinate Alltop cubic `x³ mod 5` over `𝔽₅`.
-    - `alltop5_n2`: trace of the cubic over `𝔽₂₅ = 𝔽₅[a]/(a² - 2)` in the basis `{1, a}`,
-      `Tr_{𝔽₂₅/𝔽₅}((x₀ + x₁ a)³) = 2 x₀³ + 12 x₀ x₁² ≡ 2 x₀³ + 2 x₀ x₁² (mod 5)`.
-    Here we specify and machine-check their full `ℤ[ζ₅]` displacement spectra in Lean 4. -/
+/-- Characteristic-5 cubic phase sequences certified in `T5c`:
+    - `alltop5_n1`: Alltop's (1980) prime-field cubic `x³ mod 5` over `𝔽₅`
+      (W. O. Alltop, *IEEE Trans. Inform. Theory* 26(3):350–354, 1980, DOI `10.1109/TIT.1980.1056185`).
+    - `alltop5_n2`: Klappenecker & Rötteler's (2004) prime-power extension of Alltop's construction
+      (*Constructions of Mutually Unbiased Bases*, LNCS 2948:137–144, `arXiv:quant-ph/0309120`),
+      given by `Tr_{𝔽₂₅/𝔽₅}((x₀ + x₁ a)³) = 2 x₀³ + 12 x₀ x₁² ≡ 2 x₀³ + 2 x₀ x₁² (mod 5)` over
+      `𝔽₂₅ = 𝔽₅[a]/(a² - 2)` in basis `{1, a}`.
+    Here we specify and machine-check their explicit `ℤ[ζ₅]` cyclotomic spectrum certificates in Lean 4. -/
 def alltop5_n1 (x : Nat) : Nat := (x * x * x) % 5
 def alltop5_n2 (x : Nat) : Nat :=
   let x0 := x % 5; let x1 := x / 5

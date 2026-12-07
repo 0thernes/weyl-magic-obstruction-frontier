@@ -75,12 +75,15 @@ spectrum $|c_P|^2\in\{0,2^{-n}\}$---with zero subgroup or equimodularity assumpt
 (\textbf{T1a--T1d}). This settles the Strong Form of Damski et al.\ Conjecture~1 for
 all odd $n\ge 3$ and refutes Part~II of the Liu--Low--Yin conjecture for all odd
 $n\ge 5$.
-Second, for even $n=2m$, we prove symplectic Lagrangian rigidity ($H^\perp\subseteq H$),
-Fermat Gaussian-square phase locking ($R^2+I^2=2^{2m}\Rightarrow u_x\in\Z_4$), and
-Rothaus's 1976 degree bound ($\deg_{\mathrm{ANF}}(f)\le m$ for all $m\ge 2$), showing
-at $n=4$ that all $896$ bent functions are quadratic and admit a zero-sum 3-hyperplane
-triple $\mathbf{1}_{E_a}\oplus\mathbf{1}_{E_b}\oplus\mathbf{1}_{E_{a\oplus b}}\equiv 0$,
-contradicting the odd-parity law $\sum_{x\in E_a}h(x)\equiv 1\pmod 2$ (\textbf{T2a--T2e}).
+Second, for even $n=2m$, we prove conditional symplectic coisotropy ($H^\perp\subseteq H$
+assuming a coefficient function nonzero off $H$ whose product with the subgroup character
+sum vanishes at every nonzero label), formalize the supporting classical modulo-4 descent
+sum-of-two-squares fact ($R^2+I^2=2^{2m}\Rightarrow (R,I)$ on the axes, locking equimodular
+phases to $\Z_4$), and independently prove Rothaus's 1976 degree bound
+($\deg_{\mathrm{ANF}}(f)\le m$ for all $m\ge 2$), showing at $n=4$ that all $896$ bent
+functions are quadratic and admit a zero-sum 3-hyperplane triple
+$\mathbf{1}_{E_a}\oplus\mathbf{1}_{E_b}\oplus\mathbf{1}_{E_{a\oplus b}}\equiv 0$,
+contradicting the odd-parity law $\sum_{x\in E_a}h(x)\equiv 1\pmod 2$ (\textbf{T2a--T2f}).
 Third, mapping all three order-8 and all five order-16 abelian groups reveals four
 distinct magic phases in $\C^{16}$. In $W(4)\otimes W(2)$ and $W(4)\otimes W(4)$, we
 certify exact $\Z[\zeta_8]$ WH-MUB fiducials alongside exact $\Z[i]$ Super-MUB witnesses
@@ -96,10 +99,12 @@ $693568064/260144641\approx 2.666086$), and prove universal Cauchy--Schwarz ceil
 for $k$-uniform and $\mathrm{AME}(n,d)$ states (\textbf{T4a--T4d}).
 Fifth, complementing the Galois-ring construction of Damski et al., we formalize an
 elementary ring-free $\Z_9$ divided-power carry-polynomial construction for
-characteristic-3 Alltop MUBs ($W(3)^{\otimes 1,2,3,4}$), machine-check concrete
-$\Z[\zeta_5]$ cyclotomic certificates for Alltop's classical 1980 cubic construction
-over $\F_5$ and $\F_{25}=\F_5[a]/(a^2-2)$ ($W(5)^{\otimes 1,2}$, certifying lower bounds
-for Knipfer et al.), and prove the exact Fubini--Study Quantum Geometric Tensor metric
+characteristic-3 Alltop MUBs ($W(3)^{\otimes 1,2,3,4}$) together with a supporting
+conditional $\Z[\zeta_9]$ autocorrelation flatness criterion (\textbf{T5b}), specify and
+machine-check explicit $\Z[\zeta_5]$ cyclotomic spectrum certificates for Alltop's 1980
+prime-field cubic over $\F_5$ and Klappenecker--R\"otteler's 2004 prime-power extension
+over $\F_{25}=\F_5[a]/(a^2-2)$ ($W(5)^{\otimes 1,2}$, certifying lower bounds for
+Knipfer et al.), and prove the exact Fubini--Study Quantum Geometric Tensor metric
 $g_{\theta\theta}(\theta)=(1-D^{-1})/(2+2D^{-1/2}\cos\theta)^2$ (\textbf{T5a--T5d}).
 All theorem groups across all five pillars (39 audited declarations including the
 12-target Palomar Comparator contract \textbf{T2a--T2f}, \textbf{T3a--T3d},
@@ -204,15 +209,16 @@ simulation (C++20, QGTL, Moonlab WASM); and
 \centering
 \caption{Master Claims and Verification-Boundary Ledger (\texttt{0TH-2026-022}).}
 \label{tab:claims}
-\small
+\scriptsize
+\setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{@{}l l L l@{}}
 \toprule
 \textbf{ID} & \textbf{Tag} & \textbf{Summary of Verified Mathematical Statement} & \textbf{Lean Target} \\
 \midrule
 T1a--T1c & \taglean & For all odd $n\ge 3$, $2^n(2^n-2)^2\neq K^2$; no integer spectrum obeys \texttt{IsScaledPauliMUBSpectrum} (paper eq.~\eqref{eq:pauli-idemp} connects physical states; outside Comparator). & \texttt{Solution.prove\_t1a..c} \\
 T1d & \taglean & Sharpness at $n=1$ ($2^1-2=0$) and $n=2$ ($\Z[i]^4$ fiducial $(1,1,1,i)$, $\Phi_4=7/4$; outside Comparator). & \texttt{Solution.prove\_t1d} \\
-T2a & \taglean & Universal symplectic rigidity for all $n$: MUB resolution of identity forces $H^\perp\subseteq H$ (Comparator). & \texttt{Palomar.prove\_t2a} \\
-T2b & \taglean & Universal Fermat locking for all $m$: $R^2+I^2=4^m$ forces $(R,I)\in\{(\pm 2^m,0),(0,\pm 2^m)\}$ (Comparator). & \texttt{Palomar.prove\_t2b} \\
+T2a & \taglean & Conditional symplectic coisotropy for all $n$: a coefficient function nonzero off $H$ annihilating subgroup character sums at every nonzero label forces $H^\perp\subseteq H$ (Comparator). & \texttt{Palomar.prove\_t2a} \\
+T2b & \taglean & Supporting classical mod-4 descent fact for all $m$: $R^2+I^2=4^m$ forces $(R,I)\in\{(\pm 2^m,0),(0,\pm 2^m)\}$, applied to lock equimodular phases to $\Z_4$ (Comparator). & \texttt{Palomar.prove\_t2b} \\
 T2c & \taglean & Universal Poisson summation and Rothaus's 1976 degree bound $\deg_{\mathrm{ANF}}(f)\le m$ for every bent $f:\F_2^{2m}\to\F_2$ ($m\ge 2$; Comparator). & \texttt{Palomar.prove\_t2c} \\
 T2d--T2f & \taglean & Exactly 28 bent quadratic forms (896 bent functions) on $\F_2^4$; universal 3-hyperplane zero-sum triple and complete $n=4$ $\Z_4$ rupture closed directly from arbitrary \texttt{IsBent 2 f} (Comparator). & \texttt{Palomar.prove\_t2d..f} \\
 T3a--T3b & \taglean & Exact $\Z[\zeta_8]^8$ ($W(4)\otimes W(2)$) and $\Z[\zeta_8]^{16}$ ($W(4)\otimes W(4)$) WH-MUB fiducials with exact flat spectra (Comparator). & \texttt{Palomar.prove\_t3a..b} \\
@@ -220,8 +226,8 @@ T3c--T3d & \taglean & Exact $\Z[i]$ Super-MUB witnesses $v_{4,2},v_{4,4}$ beat W
 T4a--T4b & \taglean & Universal 3-stratum Parseval polynomial, $n=1,2,3$ identities, exact $n=4$ cubic $453t^3-651t^2+311t-49=0$ bracket and convexity (outside Comparator; state derivation in Sec.~\ref{sec:pillar4}). & \texttt{Solution.prove\_t4a..b} \\
 T4c & \taglean & Universal $n=5$ SOS floor $\ge 3$ on \texttt{twoStabPhi4Num 16} vs.\ $\Z[i]^{32}$ rupture witness $\Phi_4=693568064/260144641<3$ (outside Comparator). & \texttt{Solution.prove\_t4c} \\
 T4d & \taglean & Discrete Cauchy--Schwarz inequality and fixed-pair bounds for $\mathrm{AME}(2,2),(5,2),(6,2)$ (outside Comparator; stratum count in Sec.~\ref{sec:pillar4}). & \texttt{Solution.prove\_t4d} \\
-T5a--T5b & \taglean & Single-coordinate $\F_3$ carry congruence and polynomial expansions (\texttt{T5a}, outside Comparator); universal $\Z[\zeta_9]$ bilinear Gauss-sum flat-modulus theorem (\texttt{T5b}, Comparator). & \texttt{Palomar.prove\_t5b} \\
-T5c & \taglean & Exact radix-3 FFT $\Z[\zeta_9]$ ($W(3)^{\otimes 1,2,3}$) and $\Z[\zeta_5]$ ($W(5)^{\otimes 1,2}$, certifying Alltop's 1980 cubic/$\F_{25}$-trace phases \cite{Alltop1980Complex}) WH-MUB certificates (Comparator); $W(3)^{\otimes 4}$ \tagcomp. & \texttt{Palomar.prove\_t5c} \\
+T5a--T5b & \taglean & Single-coordinate $\F_3$ carry congruence and polynomial expansions (\texttt{T5a}, outside Comparator); supporting conditional $\Z[\zeta_9]$ autocorrelation flatness criterion under reindexing, zero-shift value $D$, and nonzero-shift cancellation (\texttt{T5b}, Comparator). & \texttt{Palomar.prove\_t5b} \\
+T5c & \taglean & Exact radix-3 FFT $\Z[\zeta_9]$ ($W(3)^{\otimes 1,2,3}$) and explicit $\Z[\zeta_5]$ ($W(5)^{\otimes 1,2}$, certifying Alltop's 1980 $\F_5$ cubic \cite{Alltop1980Complex} and Klappenecker--R\"otteler's 2004 $\F_{25}$ trace extension \cite{Klappenecker2004MUB}) WH-MUB spectrum certificates (Comparator); $W(3)^{\otimes 4}$ \tagcomp. & \texttt{Palomar.prove\_t5c} \\
 T5d & \taglean & Cleared-denominator integer identity underlying $g_{\theta\theta}=(1-D^{-1})/(2+2D^{-1/2}\cos\theta)^2$ (outside Comparator; differentiation in Sec.~\ref{sec:pillar5}). & \texttt{Solution.prove\_t5d} \\
 N1--N3 & \tagnum & Order-8/16 Riemannian L-BFGS landscapes; $\alpha=4$ re-optimized Super-MUBs; 4-qubit $|\Psi_4(\theta^*)\rangle$ unbeaten across restarts. & C++20/Moonlab \\
 O1--O4 & \tagopen & Strong Form at even $n\ge 6$; non-subgroup $n=4$ exclusion; non-cyclic WH-SIC proof; global optimality of $|\Psi_4(\theta^*)\rangle$. & Open \\
@@ -338,11 +344,13 @@ Inverting the Walsh--Hadamard transform over $b\in\F_2^{2m}$ gives
   \qquad |2^m\overline{u_x}u_{x\oplus a}|^2 = 2^{2m}.
 \end{equation}
 
-\begin{theorem}[Fermat Gaussian-Square Phase Locking; \textbf{T2b}, \taglean]\label{thm:fermat}
-For every $m\ge 0$ and all $R,I\in\Z$, if $R^2+I^2=2^{2m}$ then
-$(R,I)\in\{(\pm 2^m,0),(0,\pm 2^m)\}$. Consequently, for every even $n=2m$, every
-equimodular $W(2)^{\otimes 2m}$ MUB fiducial locks automatically to $\Z_4$ phases
-$u_x=i^{g(x)}$ ($g:\F_2^{2m}\to\Z_4$), ruling out $\Z_8$ and all higher roots of unity.
+\begin{theorem}[Supporting Sum-of-Two-Squares Fact \& Phase Locking; \textbf{T2b}, \taglean]\label{thm:fermat}
+By the classical modulo-$4$ descent fact for powers of two, for every $m\ge 0$ and all
+$R,I\in\Z$, if $R^2+I^2=2^{2m}$ then $(R,I)\in\{(\pm 2^m,0),(0,\pm 2^m)\}$. Applied to
+\eqref{eq:inv-walsh}, for every even $n=2m$, every equimodular $W(2)^{\otimes 2m}$ MUB
+fiducial locks automatically to $\Z_4$ phases $u_x=i^{g(x)}$ ($g:\F_2^{2m}\to\Z_4$),
+ruling out $\Z_8$ and all higher roots of unity and enabling the bent-hyperplane rupture
+(\textbf{T2d--T2f}).
 \end{theorem}
 
 \begin{proof}
@@ -512,9 +520,10 @@ Working in $\Z[\zeta_8]=\Z[z]/(z^4+1)$ (with $i=z^2$, $\sqrt{2}=z-z^3$) and $\Z[
   of the exact $\Z[i]$ Super-MUB witnesses $v_{4,2}$ and $v_{4,4}$ across R\'enyi index
   $\alpha\in[1.5,5.0]$. Both witnesses strictly beat WH-MUB at $\alpha=2$ and $\alpha=3$,
   then cross below WH-MUB before $\alpha=4$ (\textbf{T3c, T3d}, \taglean). Re-optimizing
-  specifically at $\alpha=4$ still beats WH-MUB (\Cref{tab:phase}), proving that the
-  extremal Super-MUB state moves with $\alpha$ rather than forming an $\alpha$-independent
-  flat spectrum.}
+  specifically at $\alpha=4$ yields discrete numerical candidates below the WH-MUB
+  benchmark (\Cref{tab:phase}), showing that the fixed witnesses $v_{4,2}$ and $v_{4,4}$
+  are not optimal at $\alpha=4$ (without establishing continuity of global maximizers
+  across an interval in $\alpha$).}
   \label{fig:alpha}
 \end{figure}
 
@@ -529,10 +538,12 @@ respectively (\tagnum), strongly favoring the first branch; however, because God
 \cite[Lemma~3.1]{Godsil2009Equiangular} proves WH-SIC nonexistence specifically for
 elementary abelian $W(2)^{\otimes k}$ ($k\neq 1,3$), we state the non-cyclic WH-SIC
 exclusion honestly as \tagopen. Furthermore, \Cref{fig:alpha} and \Cref{tab:phase} reveal
-a subtle new phenomenon: unlike SICs and WH-MUBs, Super-MUB maximizers are
-\emph{$\alpha$-dependent}---fixed $\alpha=2,3$-beating witnesses $v_{4,2},v_{4,4}$ cross
-above WH-MUB by $\alpha=4$, whereas re-optimized $\alpha=4$ states still marginally
-outperform WH-MUB ($1.012971<1.013672$ and $1.003658<1.003662$).
+a subtle phenomenon at discrete orders: unlike SICs and WH-MUBs, the fixed $\alpha=2,3$-beating
+witnesses $v_{4,2},v_{4,4}$ cross above WH-MUB by $\alpha=4$, whereas L-BFGS re-optimization
+directly at $\alpha=4$ finds numerical candidates still below the WH-MUB benchmark
+($1.012971<1.013672$ and $1.003658<1.003662$), showing $v_{4,2}$ and $v_{4,4}$ are not
+optimal at $\alpha=4$ (establishing continuity of global maximizers across an interval in
+$\alpha$ remains \tagopen).
 \end{remark}
 
 \section{Pillar 4: Two-Stabilizer Magic Tower, \texorpdfstring{$n=5$}{n=5} SOS Rupture, and AME Magic Ceilings}\label{sec:pillar4}
@@ -625,11 +636,13 @@ $\Phi_4(\mathrm{AME}(6,2))\ge 13/6\approx 2.1667 > 127/64$ (\Cref{fig:ame}).
 
 \section{Pillar 5: Divided-Power Characteristic-3 Alltop Constructions and Exact QGT Metric}\label{sec:pillar5}
 
-In odd prime dimension $p\ge 5$, Alltop's cubic sequence $\psi_x=\omega_p^{\Tr(x^3)}$
-produces exact $W(p)^{\otimes n}$-covariant MUB fiducials because $3$ is invertible in
-$\F_p$. At $p=3$, cubic polarization degenerates; Damski et al.\ \cite{Damski2026ProductWH}
-established existence of $W(3)^{\otimes n}$-MUB fiducials for all $n\ge 1$ via Galois
-rings $\mathrm{GR}(9,n)$ (building on Klappenecker--R\"otteler \cite{Klappenecker2004MUB}).
+In odd prime dimension $p\ge 5$, Alltop's 1980 cubic sequence \cite{Alltop1980Complex}
+over $\F_p$ and its prime-power trace extension $\psi_x=\omega_p^{\Tr(x^3)}$ due to
+Klappenecker and R\"otteler \cite{Klappenecker2004MUB} produce exact
+$W(p)^{\otimes n}$-covariant MUB fiducials because $3$ is invertible in $\F_p$. At $p=3$,
+cubic polarization degenerates; Damski et al.\ \cite{Damski2026ProductWH} established
+existence of $W(3)^{\otimes n}$-MUB fiducials for all $n\ge 1$ via Galois rings
+$\mathrm{GR}(9,n)$ (building on \cite{Klappenecker2004MUB}).
 We provide an elementary, Galois-ring-free $\Z_9$ divided-power formulation suited to
 zero-Mathlib machine verification and direct hardware/integer implementation, certifying
 exact lower-bound witnesses for Knipfer et al.\ \cite{Knipfer2026TwoQutrit}.
@@ -647,22 +660,29 @@ exact lower-bound witnesses for Knipfer et al.\ \cite{Knipfer2026TwoQutrit}.
   \end{equation}
   satisfies $g_n(x+_3 a)-g_n(x)\equiv c(a)+3\sum_{i,j,k}T_{ijk}a_k x_i x_j+3L_a(x)\pmod 9$,
   recovering the nondegenerate quadratic form $\Tr(ax^2)$ on every shift $a\neq 0$.
-  \item \emph{(\textbf{T5b--T5c} Universal Gauss-Sum Flatness \& Certificates)}
-  Whenever a translation reindexing annihilates every nonzero shift $h\neq 0$
-  and sums to $D$ at $h=0$, $|\sum_{x<D}\chi(x)|^2=D$ in $\Z[\zeta_9]$
-  (\texttt{universal\_\allowbreak gauss\_\allowbreak sum\_\allowbreak flat\_\allowbreak modulus}). Using radix-3 cyclotomic FFT in the
-  Lean kernel, \eqref{eq:divpow} is kernel-certified as an exact WH-MUB fiducial for
+  \item \emph{(\textbf{T5b--T5c} Conditional Autocorrelation Flatness Criterion \& Certificates)}
+  As a supporting conditional flatness criterion in $\Z[\zeta_9]$, \textbf{T5b}
+  (\texttt{universal\_\allowbreak gauss\_\allowbreak sum\_\allowbreak flat\_\allowbreak modulus})
+  proves that \emph{assuming} a translation reindexing of the inner sum, zero-shift sum $D$,
+  and cancellation at every nonzero shift $0<h<D$, the squared modulus satisfies
+  $|\sum_{x<D}\chi(x)|^2=D$ in $\Z[\zeta_9]$. Those three hypotheses are instantiated in
+  Lean at $D=3$ in \texttt{NonVacuity.lean}, and follow in general for the divided-power
+  bilinear shift families $g_n(x+_3 a)-g_n(x)$ ($a\neq 0$) over $\F_{3^n}$ from
+  translation invariance of $\F_{3^n}$, unit modulus of $\chi$, and character orthogonality
+  of the nondegenerate cross-term $\Tr(ahy)$ derived in part~(1). Independently of
+  \textbf{T5b}, using direct radix-3 cyclotomic FFT in the Lean kernel, \textbf{T5c}
+  certifies \eqref{eq:divpow} as an exact WH-MUB fiducial for
   $W(3)^{\otimes 1}$ ($\{9^1, 0^2, 3^6\}$), $W(3)^{\otimes 2}$ ($\{81^1, 0^8, 9^{72}\}$,
   $\Phi_4=17/9$), and $W(3)^{\otimes 3}$ ($\{729^1, 0^{26}, 27^{702}\}$, $\Phi_4=53/27$),
   while $W(3)^{\otimes 4}$ (counts $6561^1$, $0^{80}$, $81^{6480}$) is verified in exact
-  $\Z[\zeta_9]$ in C11 and Rust (\tagcomp). Likewise, for characteristic~$5$, we take
-  Alltop's classical 1980 cubic construction \cite{Alltop1980Complex}---specifically the
-  standard one-coordinate Alltop cubic $x^3\bmod 5$ over $\F_5$ and the trace of the
-  cubic over $\F_{25}=\F_5[a]/(a^2-2)$ in the basis $\{1,a\}$,
-  $\Tr_{\F_{25}/\F_5}((x_0+x_1 a)^3)=2x_0^3+2x_0 x_1^2\pmod 5$---and specify and
-  machine-check their concrete $\Z[\zeta_5]$ cyclotomic displacement-spectrum
-  certificates in Lean~4 for $W(5)^{\otimes 1}$ ($\Phi_4=9/5$) and $W(5)^{\otimes 2}$
-  ($\Phi_4=49/25$), certifying the two-qutrit and two-ququint benchmarks $\ln(81/17)$
+  $\Z[\zeta_9]$ in C11 and Rust (\tagcomp). Likewise, for characteristic~$5$, \textbf{T5c}
+  specifies and machine-checks explicit $\Z[\zeta_5]$ cyclotomic displacement-spectrum
+  certificates in Lean~4 for Alltop's 1980 prime-field cubic $x^3\bmod 5$ over $\F_5$
+  \cite{Alltop1980Complex} ($W(5)^{\otimes 1}$, $\Phi_4=9/5$) and Klappenecker--R\"otteler's
+  2004 prime-power trace extension \cite{Klappenecker2004MUB} over
+  $\F_{25}=\F_5[a]/(a^2-2)$ in the basis $\{1,a\}$,
+  $\Tr_{\F_{25}/\F_5}((x_0+x_1 a)^3)=2x_0^3+2x_0 x_1^2\pmod 5$ ($W(5)^{\otimes 2}$,
+  $\Phi_4=49/25$), certifying the two-qutrit and two-ququint benchmarks $\ln(81/17)$
   and $\ln(625/49)$ of \cite{Knipfer2026TwoQutrit} (\Cref{fig:char}).
   \item \emph{(\textbf{T5d} Exact Two-Stabilizer QGT Metric)} For every $D\ge 2$ and every
   $s,c,\sigma,q$ obeying $Ds^2=q^2$ and $c^2+\sigma^2=q^2$, the Provost--Vallee
@@ -754,12 +774,14 @@ arXiv APIs with retraction screening via \texttt{scripts/check\_citations.py}. I
 for Pillar~5: (i)~Damski et al.\ \cite{Damski2026ProductWH} already proved existence of
 $W(p)^{\otimes n}$-MUB fiducials for $p=3$ via Galois rings $\mathrm{GR}(9,n)$, so our
 characteristic-3 contribution is an elementary ring-free divided-power $\Z_9$ formulation
-and zero-Mathlib Lean~4 formalization rather than first existence; and (ii)~the
-characteristic-5 phase sequences certified in \textbf{T5c} come directly from Alltop's
-classical 1980 cubic construction \cite{Alltop1980Complex} ($x^3\bmod 5$ over $\F_5$ and
-$\Tr_{\F_{25}/\F_5}((x_0+x_1 a)^3)$ over $\F_{25}=\F_5[a]/(a^2-2)$ in basis $\{1,a\}$),
-so our characteristic-5 contribution is specifying and machine-checking these concrete
-$\Z[\zeta_5]$ cyclotomic certificates in Lean~4 rather than originating Alltop's sequences.
+and zero-Mathlib Lean~4 formalization rather than first existence; and (ii)~for
+characteristic~$5$, the prime-field cubic $x^3\bmod 5$ over $\F_5$ is due to Alltop
+\cite{Alltop1980Complex} while its prime-power extension
+$\Tr_{\F_{25}/\F_5}((x_0+x_1 a)^3)$ over $\F_{25}=\F_5[a]/(a^2-2)$ is due to
+Klappenecker and R\"otteler \cite{Klappenecker2004MUB}, so this formalization's
+characteristic-5 contribution is specifying and machine-checking their explicit
+$\Z[\zeta_5]$ cyclotomic spectrum certificates in Lean~4 rather than originating either
+construction.
 
 \subsection{Threats to Validity and Explicit Limitations}
 \begin{enumerate}[leftmargin=1.8em]

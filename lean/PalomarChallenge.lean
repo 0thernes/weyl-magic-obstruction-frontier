@@ -502,7 +502,7 @@ def gChar3_n3 : Array Nat :=
 /-- Classical Alltop (1980) 1-coordinate cubic phase over `𝔽₅`. -/
 def alltop5_n1 (x : Nat) : Nat := (x * x * x) % 5
 
-/-- Classical Alltop (1980) cubic trace over `𝔽₂₅ = 𝔽₅[a]/(a² - 2)` in basis `{1, a}`. -/
+/-- Prime-power extension of Alltop's cubic construction (Klappenecker & Rötteler 2004, `arXiv:quant-ph/0309120`) via the trace over `𝔽₂₅ = 𝔽₅[a]/(a² - 2)` in basis `{1, a}`. -/
 def alltop5_n2 (x : Nat) : Nat :=
   let x0 := x % 5; let x1 := x / 5
   (2 * x0 * x0 * x0 + 2 * x0 * x1 * x1) % 5

@@ -3,9 +3,18 @@
 
 This file tracks all post-release corrections, errata, and mathematical or numerical clarifications for `weyl-magic-obstruction-frontier` (`0TH-2026-022`).
 
-## Active Errata (`v1.1.0`)
+## Active Errata (`v1.1.2`)
 
-None as of release `v1.1.0` (2026-11-27).
+None as of release `v1.1.2` (Palomar editorial & attribution revision 2026-12-07).
+
+## Resolved Editorial & Attribution Corrections (`v1.1.2`, 2026-12-07)
+
+Following Palomar editorial review (`bjdoz3ybjz6y`, zero Lean or mathematical errors), five documentation, scope, and citation clarifications were applied across `formalization.yaml`, `lean/formalization.yaml`, `README.md`, `paper/main.tex`, `CLAIMS.md`, `LIMITATIONS.md`, `docs/statement-fidelity.md`, `docs/faq.md`, and `.zenodo.json`:
+1. Credited `T2b` (classical modulo-4 descent sum-of-two-squares fact for powers of two) and `T5b` (conditional zero-frequency autocorrelation identity in $\mathbb{Z}[\zeta_9]$) as supporting facts rather than original mathematical discoveries, identifying their use in the Pillar 2 phase-locking obstruction and Pillar 5 flatness arguments.
+2. Credited Alltop (1980, `DOI:10.1109/TIT.1980.1056185`) for the prime-field cubic over $\mathbb{F}_5$ and cited Klappenecker & Rötteler (2004, *Constructions of Mutually Unbiased Bases*, `arXiv:quant-ph/0309120`) for the prime-power trace extension over $\mathbb{F}_{25}$, explicitly distinguishing this formalization's contribution as specifying and machine-checking the explicit $\mathbb{Z}[\zeta_5]$ cyclotomic spectrum certificates.
+3. Explicitly stated `T2a`'s coefficient-function and subgroup character-sum hypotheses in the registry abstract, scope description, README, and paper (noting the trivial subgroup fails coisotropy for $n \ge 1$ without them).
+4. Described `T5b` as a conditional flatness criterion taking reindexing, zero-shift sum $D$, and nonzero-shift cancellation as hypotheses, explicitly identifying where those hypotheses are established (`NonVacuity.lean` at $D=3$; paper Sec. 6 for general char-3 divided-power shift families; direct radix-3 FFT without `T5b` in `T5c`).
+5. Scoped the README and manuscript $\alpha = 4$ L-BFGS re-optimization remarks strictly to the reported discrete candidate comparisons against the WH-MUB benchmark (not claiming continuity of global maximizers across an interval in $\alpha$).
 
 ## Resolved Documentation & Tooling Corrections (`v1.0.2` → `v1.1.0`)
 

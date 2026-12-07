@@ -10,8 +10,10 @@ project:
     to 12 self-contained theorem targets across two mathematical cores, audited strictly
     within [propext, Classical.choice, Quot.sound] with zero sorry outside statement-only
     PalomarChallenge.lean and zero native_decide: (1) Bent-function & symplectic obstruction
-    chain (T2a-T2f): universal symplectic coisotropy H^perp <= H for any PauliSubgroup n H
-    (T2a), universal Fermat Gaussian-square axis locking R^2 + I^2 = (2^m)^2 (T2b), an
+    chain (T2a-T2f): conditional symplectic coisotropy H^perp <= H for any PauliSubgroup n H
+    assuming a coefficient function c nonzero off H whose product with the subgroup character
+    sum vanishes at every nonzero label (T2a), the supporting classical modulo-4 descent
+    sum-of-two-squares fact R^2 + I^2 = (2^m)^2 locking equimodular phases to Z_4 (T2b), an
     independent zero-Mathlib proof of Rothaus's (1976) bent-function ANF degree bound
     deg_ANF(f) <= m for all m >= 2 (T2c), exhaustive F_2^4 homogeneous quadratic bent
     classification (28 forms / 896 bent functions) and universal 3-hyperplane zero-sum
@@ -20,11 +22,13 @@ project:
     and (2) Exact Weyl-Heisenberg cyclotomic & Super-MUB certificates (T3a-T3d, T5b, T5c):
     exact non-flat Z[zeta_8] WH-MUB fiducials in W(4) x W(2) (T3a) and W(4) x W(4) (T3b),
     exact Z[i] Super-MUB counterexamples strictly beating WH-MUB at alpha = 2, 3 while
-    reversing at alpha = 4 (T3c, T3d, zero axioms), universal Z[zeta_9] bilinear Gauss-sum
-    flat-modulus theorem (T5b), exact radix-3 FFT Z[zeta_9] WH-MUB certificates for
-    W(3)^tensor-{1,2,3} (D = 3, 9, 27), and exact Z[zeta_5] cyclotomic WH-MUB spectrum
-    certificates for Alltop's (1980) classical cubic phase over F_5 and cubic-trace phase
-    over F_25 = F_5[a]/(a^2 - 2) (T5c). Supporting arithmetic/algebraic lemmas whose
+    reversing at alpha = 4 (T3c, T3d, zero axioms), a supporting conditional Z[zeta_9]
+    zero-frequency autocorrelation flatness criterion assuming reindexing, zero-shift sum D,
+    and vanishing at every nonzero shift (T5b), exact radix-3 FFT Z[zeta_9] WH-MUB
+    certificates for W(3)^tensor-{1,2,3} (D = 3, 9, 27), and explicit Z[zeta_5] cyclotomic
+    WH-MUB spectrum certificates for Alltop's (1980) prime-field cubic over F_5 and
+    Klappenecker & Rötteler's (2004, arXiv:quant-ph/0309120) prime-power extension over
+    F_25 = F_5[a]/(a^2 - 2) (T5c). Supporting arithmetic/algebraic lemmas whose
     physical-state derivations reside in the accompanying preprint (T1a-T1d, T3e, T4a-T4d,
     T5a, T5d) remain proved in WeylMagic.Solution outside the Palomar Comparator selection
     (39 total audited declarations in VerifyAxioms.lean including 6 non-vacuity witnesses
@@ -66,19 +70,29 @@ sources:
     author_endorsement: "participated"
     note: >-
       Author's independent preprint (paper/main.tex) accompanying the formalization.
-      Original results inside the 12-target Palomar Comparator selection are T2a-T2b,
-      T2d-T2f (n = 4 Z_4 bent-hyperplane rupture closed directly from arbitrary IsBent 2 f),
+      Original research contributions inside the 12-target Palomar Comparator selection
+      are: T2a (conditional symplectic coisotropy H^perp <= H given a coefficient function
+      nonzero off H annihilating subgroup character sums at every nonzero label), T2d-T2f
+      (n = 4 Z_4 bent-hyperplane rupture closed directly from arbitrary IsBent 2 f),
       T3a-T3d (exact Z[zeta_8] 2-torsion WH-MUB fiducials and exact Z[i] Super-MUB
-      counterexamples with alpha = 2, 3 -> 4 crossover), T5b (universal Z[zeta_9] bilinear
-      Gauss-sum flat-modulus lemma), and the elementary Z_9 / radix-3 FFT Z[zeta_9]
-      specification and machine-checked certification in T5c for W(3)^tensor-{1,2,3}
-      (distinct from prior Galois-ring GR(9, n) char-3 MUB existence in Damski et al. 2026).
-      Prior classical results formalized or adapted inside Comparator are: T2c (independent
-      proof of Rothaus 1976) and the characteristic-5 portion of T5c (specifying and
-      machine-checking concrete Z[zeta_5] cyclotomic spectrum certificates for Alltop's
-      1980 classical cubic phase over F_5 and cubic-trace phase over F_25). Supporting
-      arithmetic/algebraic lemmas T1a-T1d, T3e, T4a-T4d, T5a, and T5d remain proved in
-      WeylMagic.Solution outside Comparator scope.
+      counterexamples with alpha = 2, 3 -> 4 reversal), and the explicit Z_9 / radix-3 FFT
+      Z[zeta_9] certificates in T5c for W(3)^tensor-{1,2,3} (distinct from prior Galois-ring
+      GR(9, n) char-3 MUB existence in Damski et al. 2026) together with specifying and
+      machine-checking the concrete Z[zeta_5] cyclotomic spectrum certificates in T5c.
+      Supporting facts formalized inside Comparator (not claimed as mathematical discoveries)
+      are: T2b (the classical sum-of-two-squares fact R^2 + I^2 = (2^m)^2 by descent modulo 4,
+      used in paper Sec. 3.2 to lock equimodular even-qubit phases to Z_4 for the n = 4
+      rupture argument) and T5b (the conditional zero-frequency autocorrelation flatness
+      criterion in Z[zeta_9] under stated reindexing, zero-shift, and nonzero-shift
+      cancellation hypotheses, instantiated at D = 3 in NonVacuity.lean and used in paper
+      Sec. 6 for the divided-power char-3 bilinear families; T5c verifies D = 3, 9, 27
+      directly by radix-3 FFT). Prior classical constructions formalized or certified inside
+      Comparator are: T2c (independent zero-Mathlib proof of Rothaus 1976), and the
+      characteristic-5 sequences certified in T5c: Alltop's (1980) prime-field cubic x^3 mod 5
+      over F_5 and Klappenecker & Rötteler's (2004, arXiv:quant-ph/0309120) prime-power
+      extension Tr_{F_25/F_5}((x_0 + x_1 a)^3) over F_25. Supporting arithmetic/algebraic
+      lemmas T1a-T1d, T3e, T4a-T4d, T5a, and T5d remain proved in WeylMagic.Solution outside
+      Comparator scope.
   - title: "On 'bent' functions"
     authors:
       - "Oscar S. Rothaus"
@@ -97,14 +111,26 @@ sources:
     type: "paper"
     relationship: "adapts"
     note: >-
-      The characteristic-5 phase sequences in T5c (prove_t5c) come directly from Alltop's
-      classical 1980 cubic construction (IEEE Trans. Inform. Theory 26(3):350-354, 1980):
-      alltop5_n1 is the standard one-coordinate Alltop cubic x^3 mod 5 over F_5, and
-      alltop5_n2 is the trace Tr_{F_25/F_5}((x_0 + x_1 a)^3) = 2 x_0^3 + 2 x_0 x_1^2 (mod 5)
-      over F_25 = F_5[a]/(a^2 - 2) in the basis {1, a}. The contribution of this
-      formalization for the characteristic-5 portion of T5c is specifying and
-      machine-checking these concrete Z[zeta_5] cyclotomic Weyl-Heisenberg spectrum
-      certificates in zero-Mathlib Lean 4, distinct from originating Alltop's construction.
+      Alltop's 1980 paper (IEEE Trans. Inform. Theory 26(3):350-354, 1980) originates the
+      prime-field cubic phase sequence x^3 mod p (instantiated as alltop5_n1 over F_5 in
+      T5c). This formalization's contribution for alltop5_n1 is specifying and
+      machine-checking its concrete Z[zeta_5] cyclotomic Weyl-Heisenberg spectrum
+      certificate in zero-Mathlib Lean 4.
+  - title: "Constructions of Mutually Unbiased Bases"
+    authors:
+      - "Andreas Klappenecker"
+      - "Martin Rötteler"
+    id: "https://arxiv.org/abs/quant-ph/0309120"
+    type: "paper"
+    relationship: "adapts"
+    note: >-
+      Klappenecker & Rötteler (LNCS 2948:137-144, 2004, DOI 10.1007/978-3-540-24633-6_10,
+      arXiv:quant-ph/0309120) give the prime-power extension of Alltop's cubic construction
+      via finite-field traces, instantiated as alltop5_n2 = Tr_{F_25/F_5}((x_0 + x_1 a)^3)
+      = 2 x_0^3 + 2 x_0 x_1^2 (mod 5) over F_25 = F_5[a]/(a^2 - 2) in the basis {1, a}.
+      This formalization's contribution for alltop5_n2 is specifying and machine-checking
+      its explicit Z[zeta_5] cyclotomic spectrum certificate in zero-Mathlib Lean 4
+      (distinct from originating the prime-power trace construction).
   - title: "Stabilizer Rényi entropy"
     authors:
       - "Lorenzo Leone"
@@ -133,7 +159,7 @@ sources:
     id: "https://arxiv.org/abs/2603.15550"
     type: "paper"
     relationship: "background"
-    note: "Poses Conjecture 1 on product WH-MUBs and establishes Galois-ring GR(9, n) characteristic-3 MUB existence; Comparator targets T2a-T2f establish the n = 4 Z_4 bent-hyperplane rupture and T5b-T5c supply universal Z[zeta_9] Gauss-sum flatness and radix-3 FFT Z[zeta_9] certificates for W(3)^tensor-{1,2,3}."
+    note: "Poses Conjecture 1 on product WH-MUBs and establishes Galois-ring GR(9, n) characteristic-3 MUB existence; Comparator targets T2a-T2f establish the n = 4 Z_4 bent-hyperplane rupture and T5b-T5c supply the supporting conditional Z[zeta_9] autocorrelation flatness criterion and exact radix-3 FFT Z[zeta_9] certificates for W(3)^tensor-{1,2,3}."
   - title: "Analytical Landscape of Maximal Magic for Two-Qutrit States and Beyond"
     authors:
       - "Marco Knipfer"
@@ -149,15 +175,22 @@ status:
   scope: >-
     Palomar Comparator selection (lean/comparator.json, lean/PalomarChallenge.lean,
     lean/PalomarSolution.lean) consists strictly of 12 self-contained zero-Mathlib Lean
-    4.35.0 theorems: (1) T2a-T2f (symplectic coisotropy H^perp <= H, Fermat Gaussian-square
-    axis locking, universal Rothaus 1976 degree bound for all m >= 2, exhaustive 28-form /
-    896-function F_2^4 quadratic bent classification with zero-sum 3-hyperplane triple,
-    quadratic n = 4 Z_4 rupture, and unconditional arbitrary-bent n = 4 Z_4 rupture
-    prove_t2f directly from IsBent 2 f); and (2) T3a-T3d, T5b, T5c (exact Z[zeta_8]
-    WH-MUB fiducials and exact Z[i] Super-MUB alpha-crossover counterexamples in W(4) x W(2)
-    and W(4) x W(4), universal Z[zeta_9] bilinear Gauss-sum flat-modulus theorem, exact
-    radix-3 FFT Z[zeta_9] certificates for W(3)^tensor-{1,2,3}, and exact Z[zeta_5]
-    certificates for Alltop's 1980 char-5 cubic over F_5 and cubic trace over F_25).
+    4.35.0 theorems: (1) T2a-T2f (conditional symplectic coisotropy H^perp <= H assuming a
+    coefficient function c nonzero off H whose product with the subgroup character sum
+    vanishes at every nonzero label; supporting classical mod-4 descent sum-of-two-squares
+    fact R^2 + I^2 = (2^m)^2 used to lock equimodular phases to Z_4; independent proof of
+    Rothaus's 1976 degree bound for all m >= 2; exhaustive 28-form / 896-function F_2^4
+    quadratic bent classification with zero-sum 3-hyperplane triple; quadratic n = 4 Z_4
+    rupture; and unconditional arbitrary-bent n = 4 Z_4 rupture prove_t2f directly from
+    IsBent 2 f); and (2) T3a-T3d, T5b, T5c (exact Z[zeta_8] WH-MUB fiducials and exact Z[i]
+    Super-MUB alpha-crossover counterexamples in W(4) x W(2) and W(4) x W(4); supporting
+    conditional Z[zeta_9] autocorrelation flatness criterion T5b taking reindexing, zero-shift
+    value D, and nonzero-shift cancellation as hypotheses — instantiated at D = 3 in
+    NonVacuity.lean and derived for general char-3 divided-power shift families in paper
+    Sec. 6, whereas T5c verifies D = 3, 9, 27 directly by radix-3 FFT without invoking T5b;
+    exact radix-3 FFT Z[zeta_9] certificates for W(3)^tensor-{1,2,3}; and explicit Z[zeta_5]
+    cyclotomic spectrum certificates for Alltop's 1980 prime-field cubic over F_5 and
+    Klappenecker & Rötteler's 2004 prime-power extension over F_25).
     Explicitly outside Palomar Comparator scope (retained in WeylMagic/*.lean and
     WeylMagic.Solution as supporting library lemmas because their physical-state derivations
     live in paper/main.tex, audited alongside the 12 Comparator targets in VerifyAxioms.lean

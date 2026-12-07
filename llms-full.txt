@@ -18,8 +18,8 @@
 - **Sharpness (`T1d`):** Fails cleanly at $n = 1$ ($2^1 - 2 = 0$, `IsScaledPauliMUBSpectrum 1 n1MubSign`) and $n = 2$ (witness $(1, 1, 1, i)/2$, exact $\Phi_4 = 7/4$).
 
 ### Pillar 2 — $n=4$ Quaternary Bent-Hyperplane Rupture (`T2a`–`T2e` + Arbitrary-Bent Bridge, `[LEAN-6K]`)
-- **Symplectic rigidity (`T2a`):** Any Pauli subgroup $H$ obeying the resolution-of-identity character sum satisfies $H^\perp \subseteq H$.
-- **Fermat axis locking (`T2b`):** $R^2 + I^2 = 4^m \implies R = 0 \lor I = 0$, forcing phases into $\mathbb{Z}_4$.
+- **Conditional symplectic coisotropy (`T2a`):** For any Pauli subgroup $H$ and coefficient function $c$ nonzero at some label off $H$ whose subgroup character sums vanish at every nonzero label, $H^\perp \subseteq H$.
+- **Supporting sum-of-two-squares phase locking (`T2b`):** Supporting classical mod-4 descent fact $R^2 + I^2 = 4^m \implies R = 0 \lor I = 0$, applied to lock equimodular phases into $\mathbb{Z}_4$.
 - **Universal Rothaus degree bound (`T2c`):** Every bent Boolean function on $\mathbb{F}_2^{2m}$ for all $m \ge 2$ satisfies $\deg_{\mathrm{ANF}}(f) \le m$ (sharp at $m = 1$ via `refute_rothaus_at_m1`).
 - **Exhaustive $n=4$ classification & 3-hyperplane rupture (`T2d`, `T2e` + `n4_z4_bent_hyperplane_rupture_arbitrary_bent`):** Exactly $28$ of $64$ quadratic forms on $\mathbb{F}_2^4$ are bent ($896$ bent functions total across all $65{,}536$ Boolean functions), and every one admits a zero-sum hyperplane triple contradicting $\sum_{E_a} h \equiv 1 \pmod 2$. `n4_z4_bent_hyperplane_rupture_arbitrary_bent` closes `IsBent 2 f → False` directly inside Lean 4.35.0.
 
@@ -31,7 +31,7 @@
   - `v42` (`norm2 = 1001`): $\Phi_4 = 1851540086824/1001^4 \approx 1.844152 < 15/8$, $\Phi_6 < 71/64$, but $\Phi_8 > 519/512$.
   - `v44` (`norm2 = 1596`): $\Phi_4 = 12399519780160/1596^4 \approx 1.911056 < 31/16$, $\Phi_6 < 271/256$, but $\Phi_8 > 4111/4096$.
 - **Strict order-16 hierarchy (`T3e` — ZERO Lean axioms):** $32/17 < \Phi_4(v_{4,4}) < 31/16 < 21505201/10^7$.
-- **Continuous $\alpha$-dependence (`[NUMERICAL-APPROX]`):** C++20 L-BFGS re-optimization directly at $\alpha = 4$ still beats WH-MUB (`1.012971 < 1.013672` in $W(4)\otimes W(2)$ and `1.003658 < 1.003662` in $W(4)\otimes W(4)$).
+- **Discrete $\alpha = 4$ L-BFGS re-optimization (`[NUMERICAL-APPROX]`):** C++20 L-BFGS re-optimization directly at $\alpha = 4$ yields discrete numerical candidates beating the WH-MUB benchmark (`1.012971 < 1.013672` in $W(4)\otimes W(2)$ and `1.003658 < 1.003662` in $W(4)\otimes W(4)$); combined with the reversal of `v42`/`v44` at $\alpha = 4$, these discrete comparisons show `v42`/`v44` are not optimal at $\alpha = 4$ (continuity of global maximizers across $\alpha$ remains `[OPEN]`).
 
 ### Pillar 4 — Two-Stabilizer Tower, $n=5$ SOS Rupture & AME Ceilings (`T4a`–`T4d`, `[LEAN-6K]`)
 - **Unification (`T4a`):** Exact 3-stratum Parseval formula for $|\Psi_n(\theta)\rangle$ yields $4/3$ ($n=1$), $7/4$ ($n=2$), and $16/9$ ($n=3$, Hoggar SIC).
@@ -41,8 +41,8 @@
 
 ### Pillar 5 — Divided-Power Char-3 Alltop, Char-5 & Exact QGT (`T5b`, `T5c` in Comparator; `T5a`, `T5d` supporting library)
 - **Divided-power carry law (`T5a`, outside Comparator):** Elementary $\mathbb{Z}_9$ carry-quadratic law and divided-power cross-terms (explicitly crediting Damski et al. `arXiv:2603.15550` for $\mathrm{GR}(9,n)$ existence).
-- **Universal Gauss-sum flatness (`T5b`, Comparator):** Bilinear Gauss-sum flat-modulus theorem in $\mathbb{Z}[\zeta_9]$.
-- **Exact char-3 & char-5 certificates (`T5c`, Comparator):** Radix-3 FFT $\mathbb{Z}[\zeta_9]$ certificates for $W(3)^{\otimes 1,2,3}$ (`D = 3, 9, 27`) AND $\mathbb{Z}[\zeta_5]$ cyclotomic certificates for Alltop's classical 1980 cubic construction (`DOI:10.1109/TIT.1980.1056185`: `x^3 mod 5` over $\mathbb{F}_5$ and cubic trace over $\mathbb{F}_{25}=\mathbb{F}_5[a]/(a^2-2)$ in basis $\{1,a\}$) for $W(5)^{\otimes 1,2}$ (`D = 5, 25`) inside Lean 4.35.0; $W(3)^{\otimes 4}$ (`D = 81`) verified in Rust & C11 (`[EXACT-COMP]`).
+- **Supporting conditional autocorrelation flatness criterion (`T5b`, Comparator):** Given an autocorrelation function $A$ on $\mathrm{Fin}\,D$ obeying the shift-reindexing identity, zero-shift value $A(0) = D$, and nonzero-shift cancellation $A(t) = 0$ for $t \ne 0$, every Fourier-mode squared modulus in $\mathbb{Z}[\zeta_9]$ equals $D$; concretely inhabited at $D = 3$ in `NonVacuity.lean` and applied in paper Sec. 6 to characteristic-3 divided-power shift families.
+- **Exact char-3 & char-5 certificates (`T5c`, Comparator):** Direct radix-3 FFT $\mathbb{Z}[\zeta_9]$ certificates for $W(3)^{\otimes 1,2,3}$ (`D = 3, 9, 27`, proved directly without invoking `T5b`) AND explicit $\mathbb{Z}[\zeta_5]$ cyclotomic spectrum certificates for Alltop's classical 1980 prime-field cubic (`DOI:10.1109/TIT.1980.1056185`: `x^3 mod 5` over $\mathbb{F}_5$) and Klappenecker & Rötteler's (2004, `arXiv:quant-ph/0309120`) prime-power extension (cubic trace over $\mathbb{F}_{25}=\mathbb{F}_5[a]/(a^2-2)$ in basis $\{1,a\}$) for $W(5)^{\otimes 1,2}$ (`D = 5, 25`) inside Lean 4.35.0; $W(3)^{\otimes 4}$ (`D = 81`) verified in Rust & C11 (`[EXACT-COMP]`).
 - **Exact QGT (`T5d`, outside Comparator):** Cleared-denominator algebraic identity underlying $g_{\theta\theta}(\theta) = (1 - D^{-1})/(2 + 2 D^{-1/2}\cos\theta)^2$, cross-checked via QGTL Richardson extrapolation (`max_rel_err = 1.224e-8`).
 
 ## 3. Verification Commands
